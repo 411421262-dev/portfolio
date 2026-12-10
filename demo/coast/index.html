@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>海岸線嘉年華 · 開放世界賽車</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../vendor/three/three.module.min.js",
+        "three/addons/": "../vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-top-left">
+      <div class="lvl"><small>LV</small><span id="lvl-num">1</span></div>
+      <div class="xpcol">
+        <div class="xp-wrap"><div id="xp-bar"></div></div>
+        <div id="credits">CR 0</div>
+        <div id="car-badge"></div>
+      </div>
+    </div>
+    <div id="fps"></div>
+    <div id="race-panel" class="hidden"></div>
+    <div id="zone-panel" class="hidden"></div>
+    <div id="skill-panel" class="hidden"></div>
+    <div id="toasts"></div>
+    <div id="feat" class="hidden"></div>
+    <div id="prompt" class="hidden"></div>
+    <div id="countdown" class="hidden"></div>
+    <div id="bigmsg" class="hidden"></div>
+    <div id="offroute" class="hidden">偏離賽道！按 <b>Backspace</b> 回到賽道</div>
+    <div id="rewind-fx" class="hidden"><span>⏪ 倒帶中</span></div>
+    <canvas id="minimap" width="440" height="440"></canvas>
+    <canvas id="speedo" width="520" height="520"></canvas>
+    <div id="hud-keys">W/S 油門煞車 · A/D 轉向 · 空白 手煞車 · R 倒帶 · C 視角 · M 地圖 · G 車庫 · Esc 選單</div>
+  </div>
+
+  <!-- Title & loading -->
+  <div id="title" class="screen">
+    <div class="title-box">
+      <div class="logo">COASTLINE<span>FESTIVAL</span></div>
+      <div class="logo-zh">海 岸 線 嘉 年 華</div>
+      <div class="subtitle">開放世界賽車 · 島嶼公路、山路、城市與泥地</div>
+      <div id="loading">
+        <div class="load-track"><div id="load-bar"></div></div>
+        <div id="load-text">載入中…</div>
+      </div>
+      <button id="btn-start" class="big hidden">開始遊戲</button>
+      <div class="controls-grid">
+        <div><kbd>W</kbd><kbd>S</kbd> 油門 / 煞車・倒車</div>
+        <div><kbd>A</kbd><kbd>D</kbd> 轉向</div>
+        <div><kbd>空白</kbd> 手煞車（甩尾）</div>
+        <div><kbd>R</kbd> 按住倒帶</div>
+        <div><kbd>C</kbd> 切換視角・滑鼠拖曳環視</div>
+        <div><kbd>M</kbd> 地圖・快速旅行</div>
+        <div><kbd>G</kbd> 車庫・購車・烤漆</div>
+        <div><kbd>Enter</kbd> 開始附近的賽事</div>
+        <div><kbd>Backspace</kbd> 回到道路</div>
+        <div><kbd>Q</kbd><kbd>E</kbd> 手動降 / 升檔</div>
+        <div><kbd>T</kbd> 快轉時間・<kbd>H</kbd> 喇叭</div>
+        <div>🎮 支援遊戲手把</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause / settings -->
+  <div id="pause" class="screen hidden">
+    <div class="panel wide">
+      <h1>暫停</h1>
+      <div class="cols">
+        <div class="col menu-buttons">
+          <button id="btn-resume" class="big">繼續遊戲</button>
+          <div id="race-only" class="hidden">
+            <button id="btn-restart">重新開始賽事</button>
+            <button id="btn-quit-race">放棄賽事</button>
+          </div>
+          <button id="btn-map">地圖（M）</button>
+          <button id="btn-garage">車庫（G）</button>
+          <button id="btn-festival">傳送回嘉年華會場</button>
+          <button id="btn-road">回到最近道路</button>
+        </div>
+        <div class="col settings">
+          <h3>畫面與世界</h3>
+          <label>畫質 <select id="set-quality"><option value="0">低（最流暢）</option><option value="1">中</option><option value="2">高（陰影 + 泛光）</option></select></label>
+          <label>季節 <select id="set-season"><option value="spring">春（櫻花）</option><option value="summer">夏</option><option value="autumn">秋（楓紅）</option><option value="winter">冬（下雪・路滑）</option></select></label>
+          <label>天氣 <select id="set-weather"><option value="clear">晴天</option><option value="rain">下雨（路面濕滑）</option></select></label>
+          <label>時間 <select id="set-time-mode"><option value="cycle">日夜循環</option><option value="fixed">固定時間</option></select></label>
+          <label>時刻 <input id="set-hour" type="range" min="0" max="24" step="0.25" /></label>
+          <h3>駕駛</h3>
+          <label class="chk"><input id="set-tcs" type="checkbox" /> 循跡控制 TCS</label>
+          <label class="chk"><input id="set-stm" type="checkbox" /> 車身穩定 STM</label>
+          <label class="chk"><input id="set-abs" type="checkbox" /> 防鎖死煞車 ABS</label>
+          <label>變速箱 <select id="set-trans"><option value="false">自動</option><option value="true">手動（Q / E）</option></select></label>
+          <label>AI 難度 <select id="set-diff"><option value="0">簡單</option><option value="1">普通</option><option value="2">困難</option></select></label>
+          <label>駕駛輔助線 <select id="set-line"><option value="on">完整</option><option value="brake">只顯示煞車</option><option value="off">關閉</option></select></label>
+          <label>音量 <input id="set-volume" type="range" min="0" max="1" step="0.05" /></label>
+          <button id="btn-reset-save" class="danger">清除遊戲進度</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- World map -->
+  <div id="map-screen" class="screen hidden">
+    <canvas id="bigmap"></canvas>
+    <div class="map-ui">
+      <div class="map-title">島嶼地圖</div>
+      <div class="legend">
+        <span><i style="background:#ff2d7a"></i>公路賽</span><span><i style="background:#a35cff"></i>街頭賽</span>
+        <span><i style="background:#ff8c1a"></i>越野賽 / 甩尾區</span><span><i style="background:#2ec4ff"></i>直線加速</span>
+        <span><i style="background:#2b6cff"></i>測速照相</span><span><i style="background:#ffcc1f"></i>飛躍點</span><span><i style="background:#ff7a1a"></i>XP 看板</span>
+      </div>
+      <div class="map-help">點擊賽事圖示快速旅行・點擊地圖設定導航點・右鍵清除・滾輪縮放・拖曳平移</div>
+      <div class="map-buttons">
+        <button id="btn-map-fest">傳送回嘉年華</button>
+        <button id="btn-map-clear">清除導航點</button>
+        <button id="btn-map-close">關閉（M）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Garage -->
+  <div id="garage" class="hidden">
+    <div class="garage-left">
+      <h1>車庫 · 車展</h1>
+      <div id="garage-credits"></div>
+      <div id="garage-list"></div>
+    </div>
+    <div class="garage-right">
+      <div id="garage-detail"></div>
+      <div class="garage-buttons">
+        <button id="btn-garage-action" class="big">選擇</button>
+        <button id="btn-garage-close">離開車庫（G）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event card -->
+  <div id="event-card" class="screen hidden">
+    <div class="panel">
+      <div id="event-card-body"></div>
+      <div class="row-buttons">
+        <button id="btn-ev-start" class="big">開始賽事（Enter）</button>
+        <button id="btn-ev-cancel">取消（Esc）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="results" class="screen hidden">
+    <div class="panel">
+      <div id="results-body"></div>
+      <div class="row-buttons">
+        <button id="btn-res-continue" class="big">繼續（Enter）</button>
+        <button id="btn-res-retry">再挑戰一次（R）</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

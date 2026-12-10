@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#193e35"><meta name="description" content="用行事曆、艾森豪矩陣與任務清單，安排每一天的大學備考進度。"><title>學習手札 · 段考作戰室</title><style>
+:root{--paper:#f7f4ea;--card:#fffdf7;--ink:#263d35;--muted:#747b6b;--green:#224f40;--green-light:#e8eee3;--gold:#ac853f;--line:#dedfd1;--red:#a74d3c;--shadow:0 12px 42px #263d3509;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none;color-scheme:light}*{box-sizing:border-box}body{margin:0;font-size:16px;line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button,a,input,select,textarea{outline-offset:4px}button{color:inherit}a{color:inherit}svg{width:20px;height:20px;flex-shrink:0;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font-family:Georgia,"Noto Serif TC","PMingLiU",serif}h1{font-size:32px;font-weight:600;letter-spacing:.04em}h2{font-size:23px;font-weight:600}h3{font-size:19px;font-weight:600}small{font-size:14px}.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:600}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:12px}.stack{display:flex;flex-direction:column;gap:12px}.between{justify-content:space-between}.layout{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}.sidebar{background:#193c32;color:#e6eadb;position:fixed;inset:0 auto 0 0;width:232px;padding:33px 21px 22px;display:flex;flex-direction:column;z-index:20;background-image:radial-gradient(ellipse at 10% 90%,#55765d33,transparent 60%)}.brand{display:flex;gap:12px;align-items:center;padding:0 9px 34px;border-bottom:1px solid #f4e6ba23}.brand-mark{width:42px;height:48px;border:1px solid #bba262;border-radius:18px 18px 6px 6px;color:#d9c183;display:grid;place-items:center;position:relative}.brand-mark svg{width:26px;height:26px}.brand-name{font:600 24px Georgia,"PMingLiU",serif;letter-spacing:.09em}.brand-sub{font-size:10px;letter-spacing:.18em;color:#b8c2ac;margin-top:4px}.nav-label{font-size:12px;letter-spacing:.18em;color:#93a68e;margin:29px 13px 13px}.nav{display:flex;flex-direction:column;gap:7px}.nav button{display:flex;align-items:center;gap:13px;text-align:left;border:0;background:transparent;color:#c8d1be;padding:13px 15px;border-radius:7px;font-size:15px}.nav button.active{background:#e7ecd91b;color:#f4e9c9;box-shadow:inset 3px 0 #ccb477}.nav button:hover{background:#ffffff0b}.nav button span:last-child.count{margin-left:auto;background:#e3d9ac1c;border-radius:4px;font-size:12px;padding:1px 6px}.sidebar-bottom{margin-top:auto;padding-top:32px}.quote{border:1px solid #baac733d;border-radius:9px;padding:18px 16px;color:#d2d7bf;font:15px/1.9 Georgia,"PMingLiU",serif;position:relative}.quote svg{color:#d5bc77;margin-bottom:10px}.quote small{display:block;color:#95aa90;font:12px "Segoe UI",sans-serif;margin-top:10px}.saved{font-size:12px;color:#a7b99c;display:flex;gap:7px;align-items:center;margin:21px 10px 0}.saved svg{width:14px;height:14px}.main{grid-column:2;min-width:0;padding:0 38px 45px;max-width:1740px;width:100%;margin:0 auto}.topbar{height:81px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}.topbar .crumb{font-size:14px;display:flex;align-items:center;gap:10px;color:var(--muted)}.topbar .crumb span{color:var(--ink)}.topbar-actions{display:flex;gap:16px;align-items:center}.date-label{font-size:14px;color:var(--muted)}.avatar{width:33px;height:33px;background:#e4e9db;border:1px solid #ccd4bf;border-radius:50%;display:grid;place-items:center;font-family:serif;color:var(--green)}.heading{display:flex;justify-content:space-between;align-items:center;margin:29px 0 23px;gap:18px}.heading p{font-size:14px;color:var(--muted);margin-top:6px}.heading .eyebrow{margin-bottom:6px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:9px 15px;white-space:nowrap;font-size:14px;min-height:40px;box-shadow:0 2px 3px #00000003}.btn svg{width:17px;height:17px}.btn.primary{background:var(--green);border-color:var(--green);color:#fffdf1}.btn.primary:hover{background:#153b2d}.btn.ghost{background:transparent}.btn.danger{color:var(--red);border-color:#c8917d}.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}.icon-btn{border:0;background:transparent;padding:6px;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;min-width:32px;min-height:32px}.icon-btn:hover{background:#214e4010}.icon-btn svg{width:17px;height:17px}.hero{display:grid;grid-template-columns:minmax(0,1fr) 320px;border-radius:10px;overflow:hidden;background:#e9eddf;border:1px solid #d8dfca;margin-bottom:23px}.hero-copy{padding:26px 30px;position:relative;background:radial-gradient(ellipse at 95% 95%,#ccd8b9a1,transparent 60%)}.hero-copy h2{font-size:27px;letter-spacing:.03em;margin:7px 0 9px}.hero-copy p{font-size:14px;color:#67735c;max-width:530px}.hero-copy .btn{margin-top:19px}.hero-art{position:absolute;right:28px;top:24px;width:155px;height:155px;color:#6e855c21;pointer-events:none;transform:rotate(-14deg)}.hero-art svg{width:100%;height:100%;stroke-width:.6}.hero-progress{background:#e1e7d4;display:flex;align-items:center;gap:18px;padding:24px;border-left:1px solid #d6ddc9}.ring{width:102px;height:102px;flex-shrink:0;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),#cbd5be 0);padding:7px;display:grid;place-items:center;transform:rotate(-90deg)}.ring>div{width:100%;height:100%;border-radius:50%;background:#e1e7d4;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(90deg)}.ring strong{font:30px Georgia,serif}.ring small{font-size:11px;color:#66755d}.hero-progress strong{font-size:15px}.hero-progress p{font-size:13px;color:#69755c;margin-top:7px}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:26px}.stat{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:16px 19px;display:flex;gap:13px;align-items:center}.stat-icon{width:39px;height:39px;border-radius:8px;display:grid;place-items:center;background:#ecf0e6;color:#67805a}.stat:nth-child(2) .stat-icon{background:#f2e8dc;color:#ac8150}.stat:nth-child(3) .stat-icon{background:#eee9f2;color:#8a789c}.stat:nth-child(4) .stat-icon{background:#e6ecec;color:#628881}.stat .value{font:27px Georgia,serif;line-height:1}.stat .value small{font:13px "Segoe UI","Microsoft JhengHei",sans-serif;margin-left:5px;color:var(--muted)}.stat .label{font-size:13px;color:var(--muted);margin-bottom:6px}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:22px;align-items:start}.panel{border:1px solid var(--line);border-radius:9px;background:var(--card);box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:19px 21px;border-bottom:1px solid var(--line);gap:10px}.panel-head h2{font-size:19px}.panel-body{padding:20px}.panel-head .muted{font-size:13px}.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #d7dfcd;background:#eef1e7;color:#5f7352;padding:2px 8px;border-radius:4px;font-size:12px;white-space:nowrap}.chip.rust{background:#f6e8df;border-color:#ead5c4;color:#ab6a48}.chip.red{color:#a64c3b;background:#f8eae5;border-color:#e9cfc5}.chip.gold{color:#957127;background:#f5efdb;border-color:#e7dab9}.progress{height:6px;background:#e8ebdf;border-radius:8px;overflow:hidden}.progress>span,.progress>i{display:block;height:100%;background:var(--green);border-radius:8px;max-width:100%}.week-strip{display:grid;grid-template-columns:repeat(7,1fr);padding:16px 16px 13px;gap:5px}.day-select{padding:8px 3px 7px;border:0;background:none;border-radius:7px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:6px}.day-select small{font-size:12px;color:var(--muted)}.day-select strong{font:22px Georgia,serif}.day-select.active{background:var(--green);color:#fffdf1}.day-select.active small{color:#d1dcc4}.day-select .day-dot{height:4px;width:4px;background:var(--gold);border-radius:50%}.day-select.active .day-dot{background:#dfc487}.day-select .day-dot.none{opacity:0}.agenda{padding:0 21px 13px}.agenda-row{display:flex;gap:14px;align-items:stretch;padding:13px 0;border-top:1px solid #e9e9df}.agenda-time{min-width:48px;font-size:13px;color:var(--muted);padding-top:3px}.agenda-item{border-left:3px solid var(--c,var(--green));padding:1px 0 1px 12px;flex:1}.agenda-item strong{font-size:14px;font-weight:600;display:block}.agenda-item small{font-size:12px;display:block;color:var(--muted);margin-top:5px}.agenda-row.done strong{text-decoration:line-through;opacity:.6}.agenda-click{border:0;background:none;text-align:left;width:100%}.task-row{display:flex;gap:11px;align-items:center;padding:15px 0;border-bottom:1px solid #e8e9df}.task-row:last-child{border:0}.task-row h3,.task-row strong{font-size:14px}.task-row p{font-size:12px;margin-top:5px;color:var(--muted)}.check{border:1px solid #bbc6ad;background:transparent;width:20px;height:20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--green);padding:0}.check.checked{color:#fff;background:var(--green);border-color:var(--green)}.check svg{width:14px;height:14px}.task-flex{flex:1;min-width:0}.task-flex button.title-btn{border:0;background:none;text-align:left;padding:0;font-size:14px}.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--c,var(--muted))}.tag:before{content:'';width:6px;height:6px;border-radius:2px;background:currentColor}.section-title{display:flex;justify-content:space-between;align-items:center;margin:27px 0 16px}.section-title h2{font-size:21px}.course-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.course-mini{padding:18px;border-top:3px solid var(--c,var(--green))}.course-mini h3{font-size:18px;margin:8px 0}.course-mini p{font-size:13px;color:var(--muted)}.course-mini .progress{margin:17px 0 8px}.course-mini .row{font-size:12px;color:var(--muted)}.course-symbol{width:31px;height:31px;border-radius:7px;background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--c);display:grid;place-items:center}.demo-banner{font-size:13px;color:#7b704b;background:#f1ebd6;border:1px solid #e5dcbc;padding:9px 13px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.text-btn{color:var(--green);border:0;background:none;padding:0;font-size:13px;white-space:nowrap}.empty{text-align:center;padding:32px 18px;color:var(--muted);font-size:14px}.empty svg{width:34px;height:34px;display:block;margin:0 auto 12px;color:#a5b195}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.segmented{display:inline-flex;background:#e9ecdf;padding:3px;border-radius:6px;gap:2px}.segmented button{border:0;border-radius:4px;padding:6px 14px;background:transparent;color:var(--muted);font-size:14px}.segmented button.active{background:var(--card);box-shadow:0 1px 4px #0001;color:var(--ink)}.field{display:flex;flex-direction:column;gap:7px;font-size:14px}.field input,.field select,.field textarea,input.input,select.input{border:1px solid #ccd2c0;border-radius:5px;background:#fffef9;color:var(--ink);padding:9px 11px;width:100%;min-height:42px}.field textarea{resize:vertical;min-height:88px}.field small{font-size:12px;color:var(--muted)}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7c8970 50%),linear-gradient(135deg,#7c8970 50%,transparent 50%)!important;background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%!important;background-size:5px 5px!important;background-repeat:no-repeat!important;padding-right:32px!important}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.full{grid-column:1/-1}.checkbox-label{display:flex;gap:8px;align-items:center;font-size:14px}.checkbox-label input{accent-color:var(--green);width:18px;height:18px}.notice{background:#edf1e5;border:1px solid #d9e1cb;padding:12px 14px;border-radius:6px;font-size:14px;color:#56674b}.notice.warn{background:#f7ecdf;border-color:#e8d3b6;color:#8d653a}.matrix-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.matrix-cell{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:8px;background:var(--card);min-height:245px;padding:20px}.matrix-cell h2{font-size:21px;color:var(--c)}.matrix-cell .matrix-sub{font-size:13px;color:var(--muted);margin-top:3px}.matrix-cell .task-row{padding:14px 0}.matrix-hint{font-size:13px;color:var(--muted);margin:0 0 20px}.calendar-shell{overflow:hidden}.calendar-scroll{overflow:auto;max-height:730px}.timeline{min-width:790px;display:grid;grid-template-columns:53px repeat(7,minmax(100px,1fr));position:relative}.time-col{height:768px;position:relative;margin-top:55px;color:#8a8e7a;font-size:12px}.time-col span{position:absolute;right:9px;transform:translateY(-50%)}.cal-day{border-left:1px solid #e4e6d9;min-width:0}.cal-day-head{height:55px;text-align:center;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;background:var(--card);position:sticky;top:0;z-index:3}.cal-day-head b{font:21px Georgia,serif}.cal-day.today .cal-day-head{color:var(--green);background:#edf0e3}.cal-body{height:768px;position:relative;background:repeating-linear-gradient(to bottom,transparent 0,transparent 47px,#e7e9dd 47px,#e7e9dd 48px);cursor:crosshair}.cal-block{position:absolute;left:3px;right:3px;background:color-mix(in srgb,var(--c) 11%,#fffdf7);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);border-left:3px solid var(--c);border-radius:4px;padding:4px 6px;overflow:hidden;text-align:left;cursor:pointer;min-height:23px;font-size:12px;color:var(--ink)}.cal-block strong{display:block;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cal-block small{font-size:11px}.cal-block.done{opacity:.55}.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.month-weekday{text-align:center;padding:11px;background:#eff1e5;font-size:13px;border-bottom:1px solid var(--line)}.month-cell{border-right:1px solid #e4e6d9;border-bottom:1px solid #e4e6d9;min-height:120px;padding:8px;min-width:0;cursor:pointer}.month-cell.other{background:#f1f1e8;color:#a1a38e}.month-cell.today .month-num{background:var(--green);color:#fff;border-radius:50%}.month-num{display:inline-grid;place-items:center;font:18px Georgia,serif;width:27px;height:27px;margin-bottom:5px}.month-event{display:block;width:100%;border:0;border-left:2px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent);font-size:11px;text-align:left;margin-top:3px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.calendar-legend{display:flex;gap:18px;flex-wrap:wrap;padding:13px 20px;font-size:12px;border-top:1px solid var(--line)}dialog{border:1px solid #d3d5c2;border-radius:12px;padding:0;background:var(--card);color:var(--ink);width:min(580px,calc(100vw - 30px));max-height:90vh;box-shadow:0 25px 100px #10251f44}dialog.wide{width:min(760px,calc(100vw - 30px))}dialog::backdrop{background:#112c2466;backdrop-filter:blur(3px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line)}.dialog-head h2{font-size:24px;margin-top:3px}#dialog-body{padding:24px 26px}.dialog-foot{display:flex;justify-content:flex-end;gap:10px;padding:17px 26px;background:#f1f2e8;border-top:1px solid var(--line)}#dialog-error{color:var(--red);font-size:14px;padding:0 26px 16px}#dialog-error:empty{display:none}#toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,15px);background:#203f34;color:#fff8e4;padding:12px 23px;border:1px solid #8f9f7a;border-radius:7px;box-shadow:0 7px 32px #13271c33;opacity:0;transition:.2s;z-index:100;pointer-events:none;font-size:14px;max-width:90vw}#toast.show{opacity:1;transform:translate(-50%,0)}.timer-widget{position:fixed;right:28px;bottom:25px;background:#1b3c32;color:#e7ebd9;border:1px solid #839469;border-radius:10px;padding:15px 18px;display:flex;gap:17px;align-items:center;box-shadow:0 8px 35px #183d3540;z-index:30}.timer-widget .timer-number{font:27px Georgia,serif;min-width:71px}.timer-widget small{display:block;font-size:12px;color:#b9c9ac;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.timer-widget button{color:#e7ebd9}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.mobile-menu{display:none}.footer-note{text-align:center;color:#939a83;font-size:12px;letter-spacing:.06em;margin-top:34px}.plan-report{max-height:250px;overflow:auto;font-size:14px}.plan-report p{margin-top:10px}.calendar-date-title{min-width:205px;font-size:20px}.mini-date{font-size:12px;color:var(--muted)}
+@media(min-width:1500px){.main{padding-left:50px;padding-right:50px}.dashboard-grid{grid-template-columns:1.6fr 1fr}.hero-copy{padding:30px 34px}.hero{grid-template-columns:1fr 350px}}
+@media(max-width:1150px){.layout{grid-template-columns:195px 1fr}.sidebar{width:195px;padding-left:12px;padding-right:12px}.brand-name{font-size:21px}.brand{gap:9px;padding-left:6px}.main{padding-left:24px;padding-right:24px}.hero{grid-template-columns:1fr 255px}.hero-progress{padding:18px;gap:13px}.ring{width:84px;height:84px}.stats-grid{gap:10px}.stat{padding:13px 12px;gap:9px}.stat-icon{width:31px;height:35px}.hero-art{display:none}.course-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1.2fr 1fr;gap:16px}.date-label{display:none}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{transform:translateX(-100%);transition:.2s;box-shadow:10px 0 30px #0002;width:232px}.sidebar.open{transform:translateX(0)}.main{grid-column:1;padding:0 22px 35px}.mobile-menu{display:inline-flex}.topbar{height:65px}.heading{margin-top:22px}.hero{grid-template-columns:1fr 260px}.dashboard-grid{grid-template-columns:1.25fr 1fr}.matrix-grid{gap:15px}.settings-grid{grid-template-columns:1fr}}
+@media(max-width:620px){body{font-size:16px}.main{padding:0 15px 30px}.topbar-actions{gap:9px}.topbar .crumb{font-size:12px}.topbar-actions>.btn{font-size:12px;padding:7px 10px}.heading{align-items:flex-start;flex-direction:column;gap:13px}h1{font-size:28px}.heading p{font-size:13px}.hero{grid-template-columns:1fr}.hero-copy{padding:23px}.hero-copy h2{font-size:24px}.hero-progress{padding:15px 22px;border-left:0;border-top:1px solid #d6ddc9;justify-content:space-between;flex-direction:row-reverse}.ring{width:75px;height:75px}.ring strong{font-size:24px}.hero-progress>div:last-child{flex:1}.stats-grid{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.stat{padding:14px 11px}.stat .value{font-size:25px}.stat .label{font-size:12px}.dashboard-grid{grid-template-columns:1fr;gap:20px}.course-grid{gap:11px}.course-mini{padding:14px}.course-mini h3{font-size:17px}.course-mini p{font-size:12px}.panel-head{padding:16px}.agenda{padding:0 15px 12px}.demo-banner{align-items:flex-start;font-size:12px}.matrix-grid{grid-template-columns:1fr}.matrix-cell{padding:17px}.matrix-hint{font-size:12px}.toolbar{gap:9px}.calendar-date-title{font-size:18px;min-width:0;flex:1}.month-cell{padding:5px;min-height:85px}.month-event{font-size:10px}.month-num{font-size:16px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.dialog-head{padding:18px}#dialog-body{padding:20px}.dialog-foot{padding:16px 20px}.timer-widget{right:12px;bottom:12px;gap:10px;padding:12px}.timer-widget small{max-width:120px}.heading>.row{width:100%;flex-wrap:wrap}.month-weekday{font-size:12px}.month-cell:nth-child(7n){border-right:0}.calendar-legend{padding:10px 13px;gap:10px}.footer-note{font-size:11px}}
+.sidebar{overflow-y:auto}.brand{flex-shrink:0}.ring small{font-size:10px;white-space:nowrap}.brand-sub{font-size:9px;letter-spacing:.1em}
+@media(max-height:720px){.sidebar{padding-top:23px}.brand{padding-bottom:20px}.sidebar-bottom{padding-top:20px}.quote{padding:14px}.quote p{font-size:14px}.quote small{display:none}.sidebar-bottom>.nav{margin-top:12px!important}}
+@media(max-width:620px){.topbar .crumb{display:block;white-space:nowrap;font-size:11px}.topbar .crumb>span:first-child{margin:0 4px}.ring small{font-size:8px}.topbar .avatar{width:28px;height:28px}.topbar-actions{gap:7px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body>
+<div id="app"></div><dialog id="editor"><form id="editor-form"><div class="dialog-head"><div><p class="eyebrow">STUDY GRIMOIRE</p><h2 id="dialog-title"></h2></div><button type="button" class="icon-btn" data-action="close-dialog" aria-label="關閉">×</button></div><div id="dialog-body"></div><div id="dialog-error" role="alert"></div><div class="dialog-foot"><button type="button" class="btn ghost" data-action="close-dialog">取消</button><button type="submit" class="btn primary" id="dialog-submit">儲存</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div><div id="timer-dock"></div><script>/* 學習手札：共享資料、日期、排程與匯出。無外部依賴。 */
+(function () {
+  'use strict';
+  const STORE = 'study-grimoire.v1';
+  const defaults = { dayStart: '18:00', dayEnd: '22:00', dailyMinutes: 180, sessionMinutes: 50, breakMinutes: 10, urgentDays: 3 };
+  const MIN = 60000;
+  const uid = () => globalThis.crypto?.randomUUID?.() || 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 11);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const today = () => iso(new Date());
+  const local = (date, time = '00:00') => new Date(`${date}T${time}:00`);
+  const dateAdd = (date, n) => { const d = local(date); d.setDate(d.getDate() + n); return iso(d); };
+  const daysBetween = (date, base = today()) => Math.round((Date.UTC(...date.split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0))) - Date.UTC(...base.split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0)))) / 86400000);
+  const monday = date => dateAdd(date, -((local(date).getDay() + 6) % 7));
+  const fmtDate = date => date ? `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}` : '未設定';
+  const asTime = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+  const timeMin = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+  const empty = () => ({ version: 1, demo: false, courses: [], tasks: [], blocks: [], settings: { ...defaults }, logs: [] });
+  const progress = task => task.steps?.length ? task.steps.filter(s => s.done).length / task.steps.length * 100 : Math.max(0, Math.min(100, Number(task.progress) || 0));
+  const remaining = task => Math.max(0, task.estimate * (1 - progress(task) / 100));
+  const effectiveDue = (task, state) => task.due || state.courses.find(c => c.id === task.courseId)?.examDate || '';
+  const quadrant = (task, state) => {
+    const due = effectiveDue(task, state);
+    const urgent = due && daysBetween(due) <= state.settings.urgentDays;
+    return task.important ? (urgent ? 'do' : 'plan') : (urgent ? 'quick' : 'later');
+  };
+  function courseStats(state, courseId) {
+    const tasks = state.tasks.filter(t => t.courseId === courseId);
+    const estimate = tasks.reduce((s, t) => s + t.estimate, 0);
+    return { progress: estimate ? tasks.reduce((s, t) => s + t.estimate * progress(t), 0) / estimate : 0, done: tasks.filter(t => progress(t) >= 100).length, total: tasks.length, remaining: tasks.reduce((s, t) => s + remaining(t), 0), spent: tasks.reduce((s, t) => s + (t.spent || 0), 0) };
+  }
+  const interval = b => { const start = +local(b.date, b.start); return { start, end: start + b.minutes * MIN }; };
+  const examBlocks = state => state.courses.filter(c => c.examDate).map(c => ({ id: 'exam-' + c.id, title: `${c.name}段考`, date: c.examDate, start: c.examTime || '09:00', minutes: c.examDuration || 120, kind: 'exam', courseId: c.id }));
+  function conflicts(state, block, ignoreId) {
+    const a = interval(block);
+    return [...state.blocks, ...examBlocks(state)].filter(b => b.id !== ignoreId && b.id !== block.id).filter(b => { const z = interval(b); return a.start < z.end && z.start < a.end; });
+  }
+
+  function seed() {
+    const data = empty(); data.demo = true;
+    const day = today();
+    data.courses = [
+      { id: 'calculus', name: '微積分', color: '#587c65', examDate: dateAdd(day, 12), examTime: '09:00', examDuration: 120, location: '理學院 203', scope: '第 4–6 章：微分與積分' },
+      { id: 'economics', name: '經濟學', color: '#b7804d', examDate: dateAdd(day, 9), examTime: '13:00', examDuration: 120, location: '商學院 305', scope: '第 5–8 章：市場與消費者選擇' },
+      { id: 'statistics', name: '統計學', color: '#7773a1', examDate: dateAdd(day, 16), examTime: '10:00', examDuration: 120, location: '綜合教室 402', scope: '第 3–5 章：機率與分配' },
+      { id: 'english', name: '大學英文', color: '#7b9296', examDate: dateAdd(day, 19), examTime: '10:00', examDuration: 90, location: '語言中心 201', scope: 'Unit 4–6、閱讀與字彙' }
+    ];
+    const task = (id, title, courseId, offset, estimate, done, steps, important = true) => ({ id, title, courseId, due: dateAdd(day, offset), important, estimate, spent: done * 20, progress: 0, steps: steps.map((title, n) => ({ id: id + '-s' + n, title, done: n < done })), notes: '' });
+    data.tasks = [
+      task('t1', '微分應用：極值與最佳化', 'calculus', 2, 120, 1, ['理解定理與例題', '闔書回想解題步驟', '練習課本習題', '訂正與錯題整理']),
+      task('t2', '消費者選擇與效用理論', 'economics', 1, 90, 2, ['整理無異曲線', '主動回想核心概念', '完成章末題', '訂正錯題']),
+      task('t3', '機率分配：二項與常態', 'statistics', 6, 120, 1, ['理解公式', '回想適用情境', '練習計算題', '整理易錯處']),
+      task('t4', 'Unit 4 閱讀與字彙', 'english', 7, 60, 2, ['精讀課文', '字彙自測', '閱讀練習', '複習錯誤']),
+      task('t5', '定積分與微積分基本定理', 'calculus', 8, 150, 0, ['讀懂定義', '主動回想', '習題練習', '訂正']),
+      task('t6', '市場效率與政府介入', 'economics', 5, 100, 0, ['理解圖形', '閉書畫圖', '考古題', '訂正']),
+      task('t7', '整理並上傳小組報告', 'economics', 2, 30, 0, ['整理檔案', '檢查格式', '上傳作業'], false),
+      task('t8', '統計學第 3 章重點整理', 'statistics', -1, 90, 4, ['讀課文', '回想', '練習', '訂正']),
+      task('t9', '微積分第 4 章總複習', 'calculus', -2, 90, 4, ['理解', '回想', '練習', '訂正']),
+      task('t10', 'Unit 5 字彙複習卡', 'english', 12, 60, 0, ['建立字卡', '第一輪自測', '錯題重測'], false),
+      task('t11', '經濟學考古題模擬', 'economics', 7, 120, 0, ['計時作答', '檢查答案', '整理錯題']),
+      task('t12', '抽樣分配與中央極限定理', 'statistics', 12, 120, 0, ['理解定理', '回想條件', '練習', '訂正'])
+    ];
+    data.blocks = [
+      { id: 'b1', taskId: 't1', title: '微分應用：習題練習', date: day, start: '18:00', minutes: 50, done: false, kind: 'study' },
+      { id: 'b2', taskId: 't2', title: '消費者選擇：章末題', date: day, start: '19:00', minutes: 45, done: false, kind: 'study' },
+      { id: 'b3', taskId: '', title: '系上小組討論', date: dateAdd(day, 1), start: '18:00', minutes: 60, done: false, kind: 'event' },
+      { id: 'b4', taskId: 't3', title: '機率分配：練習題', date: dateAdd(day, 2), start: '19:00', minutes: 50, done: false, kind: 'study' }
+    ];
+    return data;
+  }
+
+  function validate(input) {
+    const fail = text => { throw new Error('備份格式錯誤：' + text); };
+    const obj = (v, field) => { if (!v || typeof v !== 'object' || Array.isArray(v)) fail(field + ' 必須是物件'); return v; };
+    const str = (v, field, max = 300, required = false) => { if (typeof v !== 'string' || v.length > max || (required && !v.trim())) fail(field + ' 內容無效'); return v; };
+    const num = (v, field, min, max) => { if (typeof v !== 'number' || !Number.isFinite(v) || v < min || v > max) fail(field + ' 數值超出範圍'); return v; };
+    const bool = (v, field) => { if (typeof v !== 'boolean') fail(field + ' 必須是是／否'); return v; };
+    const date = (v, field, optional = false) => { if (optional && v === '') return ''; if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v) || v < '2000-01-01' || v > '2200-12-31' || iso(local(v)) !== v) fail(field + ' 日期無效'); return v; };
+    const time = (v, field) => { if (typeof v !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v)) fail(field + ' 時間無效'); return v; };
+    const list = (v, field, max) => { if (!Array.isArray(v) || v.length > max) fail(field + ' 筆數超出範圍'); return v; };
+    const ids = new Set();
+    const id = (v, field) => { str(v, field, 120, true); if (!/^[\w-]+$/.test(v) || ids.has(v)) fail(field + ' ID 重複或無效'); ids.add(v); return v; };
+    obj(input, '資料');
+    if (input.version !== 1) fail('版本不支援');
+    const output = empty(); output.demo = bool(input.demo, '範例狀態');
+    output.courses = list(input.courses, '科目', 200).map((c, n) => {
+      obj(c, '科目');
+      if (typeof c.color !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(c.color)) fail('科目顏色無效');
+      if (!Number.isInteger(c.examDuration)) fail('考試長度必須是整數分鐘');
+      return { id: id(c.id, '科目 ' + n), name: str(c.name, '科目名稱', 100, true), color: c.color, examDate: date(c.examDate, '考試', true), examTime: time(c.examTime, '考試'), examDuration: num(c.examDuration, '考試長度', 1, 720), location: str(c.location, '考場', 300), scope: str(c.scope, '考試範圍', 5000) };
+    });
+    const courseIds = new Set(output.courses.map(c => c.id));
+    output.tasks = list(input.tasks, '任務', 5000).map((t, n) => {
+      obj(t, '任務');
+      if (t.courseId !== '' && !courseIds.has(t.courseId)) fail('任務的科目不存在');
+      const steps = list(t.steps, '章節步驟', 200).map(s => { obj(s, '步驟'); return { id: id(s.id, '步驟'), title: str(s.title, '步驟標題', 300, true), done: bool(s.done, '步驟完成狀態') }; });
+      return { id: id(t.id, '任務 ' + n), title: str(t.title, '任務標題', 300, true), courseId: str(t.courseId, '科目 ID', 120), due: date(t.due, '任務期限', true), important: bool(t.important, '重要性'), estimate: num(t.estimate, '預估分鐘', 1, 60000), spent: num(t.spent, '投入分鐘', 0, 1000000), progress: num(t.progress, '進度', 0, 100), steps, notes: str(t.notes, '任務備註', 10000) };
+    });
+    const taskIds = new Set(output.tasks.map(t => t.id));
+    output.blocks = list(input.blocks, '行事曆時段', 20000).map(b => {
+      obj(b, '時段');
+      if (b.kind !== 'study' && b.kind !== 'event') fail('時段分類無效');
+      if (b.taskId !== '' && !taskIds.has(b.taskId)) fail('時段連結的任務不存在');
+      if (b.kind === 'study' && !b.taskId) fail('讀書時段需要連結任務');
+      if (!Number.isInteger(b.minutes)) fail('行事曆時段必須是整數分鐘');
+      const result = { id: id(b.id, '時段'), taskId: str(b.taskId, '時段任務 ID', 120), title: str(b.title, '時段標題', 300, true), date: date(b.date, '時段'), start: time(b.start, '時段'), minutes: num(b.minutes, '時段長度', 1, 1440), done: bool(b.done, '時段完成狀態'), kind: b.kind };
+      if (timeMin(result.start) + result.minutes > 1440) fail('時段不可跨過午夜，請分成兩筆');
+      return result;
+    });
+    const s = obj(input.settings, '設定');
+    output.settings = { dayStart: time(s.dayStart, '開始'), dayEnd: time(s.dayEnd, '結束'), dailyMinutes: num(s.dailyMinutes, '每日上限', 5, 1440), sessionMinutes: num(s.sessionMinutes, '每節長度', 5, 240), breakMinutes: num(s.breakMinutes, '休息分鐘', 0, 120), urgentDays: num(s.urgentDays, '緊急天數', 0, 60) };
+    if (timeMin(s.dayEnd) <= timeMin(s.dayStart)) fail('讀書結束時間必須晚於開始時間');
+    for (const k of ['dailyMinutes', 'sessionMinutes', 'breakMinutes', 'urgentDays']) if (!Number.isInteger(s[k])) fail('設定分鐘與天數必須是整數');
+    output.logs = list(input.logs, '專注紀錄', 50000).map(l => {
+      obj(l, '專注紀錄');
+      if (l.taskId !== '' && !taskIds.has(l.taskId)) fail('專注紀錄連結的任務不存在');
+      return { id: id(l.id, '專注紀錄'), taskId: str(l.taskId, '專注任務 ID', 120), date: date(l.date, '專注紀錄'), minutes: num(l.minutes, '專注長度', 0.01, 1440) };
+    });
+    return output;
+  }
+
+  function load() {
+    Core.lastError = '';
+    try { const text = localStorage.getItem(STORE); return text ? validate(JSON.parse(text)) : seed(); }
+    catch (e) { Core.lastError = '讀取保存資料失敗：' + e.message + '。原存檔未覆寫，請先匯出或檢查瀏覽器儲存空間。'; return seed(); }
+  }
+  function save(data) {
+    const normalized = validate(data);
+    try { localStorage.setItem(STORE, JSON.stringify(normalized)); return true; }
+    catch (e) { throw new Error('無法保存進度，請立即匯出備份。' + (e.message || '')); }
+  }
+
+  function taskDeadline(task, state, endHorizon) {
+    let deadline = endHorizon;
+    if (task.due) deadline = Math.min(deadline, +local(dateAdd(task.due, 1)));
+    const course = state.courses.find(c => c.id === task.courseId);
+    if (course?.examDate) deadline = Math.min(deadline, +local(course.examDate, course.examTime));
+    return deadline;
+  }
+  function autoPlan(state, now = new Date()) {
+    const nowMs = +now;
+    if (!Number.isFinite(nowMs)) throw new Error('排程時間無效');
+    const s = state.settings;
+    const startDay = iso(now);
+    const endHorizon = +local(dateAdd(startDay, 60));
+    const all = [...state.blocks, ...examBlocks(state)];
+    const blocks = [], unplanned = [];
+    const tasks = state.tasks.filter(t => remaining(t) > 0.001).slice().sort((a, b) => {
+      const da = taskDeadline(a, state, endHorizon), db = taskDeadline(b, state, endHorizon);
+      const ua = da <= nowMs + (s.urgentDays + 1) * 86400000, ub = db <= nowMs + (s.urgentDays + 1) * 86400000;
+      return Number(ub) - Number(ua) || Number(b.important) - Number(a.important) || da - db;
+    });
+    for (const task of tasks) {
+      const deadline = taskDeadline(task, state, endHorizon);
+      const allocated = state.blocks.filter(b => b.kind === 'study' && b.taskId === task.id && !b.done).reduce((sum, b) => {
+        const i = interval(b);
+        if (i.end > deadline || i.end <= nowMs) return sum;
+        return sum + Math.max(0, i.end - Math.max(i.start, nowMs)) / MIN;
+      }, 0);
+      let need = Math.max(0, Math.ceil(remaining(task) - allocated - 0.00001));
+      if (!need) continue;
+      if (deadline <= nowMs) { unplanned.push({ taskId: task.id, title: task.title, minutes: need, reason: '期限已過，請調整任務或考試日期' }); continue; }
+      for (let d = 0; d < 60 && need > 0; d++) {
+        const day = dateAdd(startDay, d);
+        const windowStart = +local(day, s.dayStart);
+        const windowEnd = Math.min(+local(day, s.dayEnd), deadline);
+        if (windowStart >= deadline) break;
+        let cursor = Math.max(windowStart, Math.ceil(nowMs / (5 * MIN)) * 5 * MIN);
+        let capacity = s.dailyMinutes - all.filter(b => b.date === day && b.kind === 'study').reduce((sum, b) => sum + b.minutes, 0);
+        if (capacity < 1 || cursor >= windowEnd) continue;
+        const busy = all.map(b => { const i = interval(b); const gap = b.kind === 'study' ? s.breakMinutes * MIN : 0; return { start: i.start - gap, end: i.end + gap }; }).filter(i => i.end > cursor && i.start < windowEnd).sort((a, b) => a.start - b.start);
+        for (const occupied of [...busy, { start: windowEnd, end: windowEnd }]) {
+          const freeEnd = Math.min(occupied.start, windowEnd);
+          while (need > 0 && capacity >= 1 && cursor + MIN <= freeEnd) {
+            const minutes = Math.min(s.sessionMinutes, need, Math.floor(capacity), Math.floor((freeEnd - cursor) / MIN));
+            if (minutes < 1) break;
+            const startDate = new Date(cursor);
+            const block = { id: uid(), taskId: task.id, title: task.title, date: day, start: asTime(startDate.getHours() * 60 + startDate.getMinutes()), minutes, done: false, kind: 'study' };
+            blocks.push(block); all.push(block);
+            need -= minutes; capacity -= minutes;
+            cursor += (minutes + s.breakMinutes) * MIN;
+          }
+          cursor = Math.max(cursor, occupied.end);
+          if (!need || capacity < 1 || cursor >= windowEnd) break;
+        }
+      }
+      if (need > 0) unplanned.push({ taskId: task.id, title: task.title, minutes: need, reason: '期限前的讀書時窗或每日額度不足' });
+    }
+    return { blocks, unplanned, minutes: blocks.reduce((sum, b) => sum + b.minutes, 0) };
+  }
+
+  function exportICS(state) {
+    const escape = value => String(value).replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
+    const stamp = date => `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}T${String(date.getHours()).padStart(2, '0')}${String(date.getMinutes()).padStart(2, '0')}${String(date.getSeconds()).padStart(2, '0')}`;
+    const utc = date => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Study Grimoire//Exam Planner//ZH-TW', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:學習手札'];
+    for (const b of [...state.blocks, ...examBlocks(state)]) {
+      const i = interval(b);
+      lines.push('BEGIN:VEVENT', 'UID:' + escape(b.id) + '@study-grimoire', 'DTSTAMP:' + utc(new Date()), 'DTSTART:' + stamp(new Date(i.start)), 'DTEND:' + stamp(new Date(i.end)), 'SUMMARY:' + escape(b.title));
+      if (b.kind === 'exam') { const c = state.courses.find(c => c.id === b.courseId); if (c?.location) lines.push('LOCATION:' + escape(c.location)); if (c?.scope) lines.push('DESCRIPTION:' + escape(c.scope)); }
+      else if (b.taskId) { const t = state.tasks.find(t => t.id === b.taskId); if (t?.notes) lines.push('DESCRIPTION:' + escape(t.notes)); }
+      lines.push('END:VEVENT');
+    }
+    lines.push('END:VCALENDAR');
+    // RFC 5545: fold at 75 UTF-8 octets without splitting a Unicode character.
+    return lines.map(line => { let output = '', bytes = 0; for (const char of line) { const length = new TextEncoder().encode(char).length; if (bytes + length > 75) { output += '\r\n '; bytes = 1; } output += char; bytes += length; } return output; }).join('\r\n') + '\r\n';
+  }
+
+  const Core = { uid, today, dateAdd, daysBetween, monday, fmtDate, seed, empty, load, save, validate, progress, quadrant, remaining, courseStats, conflicts, autoPlan, exportICS, effectiveDue, examBlocks, lastError: '' };
+  globalThis.Core = Core;
+})();
+
+;
+/* W02: shared task list and editor. No independent storage. */
+(() => {
+  'use strict';
+  const filters = { search: '', course: '', status: 'pending', sort: 'priority' };
+  const expanded = new Set();
+  let listeners;
+  const h = value => App.h(value == null ? '' : String(value));
+  const icon = name => App.icon(name);
+  const percent = task => Math.max(0, Math.min(100, Number(Core.progress(task)) || 0));
+  const courseOf = task => App.state.courses.find(course => course.id === task.courseId);
+  const dateOf = task => task.due || courseOf(task)?.examDate || '';
+  const colorOf = course => /^#[0-9a-f]{6}$/i.test(course?.color || '') ? course.color : '#496b61';
+  const quadrants = { do: ['立刻做', 'urgent'], plan: ['安排時間', 'planned'], quick: ['快速處理', 'quick'], later: ['稍後再做', 'later'] };
+  const styles = `<style>
+    .task-workspace{display:grid;gap:20px}.task-workspace .task-intro{display:flex;align-items:center;justify-content:space-between;gap:16px}.task-intro h2{font-size:1.55rem;margin:0 0 6px}.task-intro p{margin:0;font-size:.95rem}.task-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.task-total{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}.task-total strong{font-size:1.8rem;font-weight:500}.task-total span{font-size:.9rem;color:var(--muted,#66756c)}.task-tools{display:grid;grid-template-columns:minmax(180px,1.7fr) repeat(3,minmax(125px,1fr));gap:12px;padding:16px}.task-search{position:relative;display:flex;align-items:center;gap:8px}.task-search svg{width:18px;height:18px;position:absolute;left:12px;opacity:.55;pointer-events:none}.task-search input{padding-left:38px!important}.task-tools input,.task-tools select{width:100%;min-width:0}.task-result-line{padding:0 3px;font-size:.9rem;display:flex;justify-content:space-between;gap:16px}.task-list{display:grid;gap:12px}.task-item{padding:18px 20px;transition:border-color .2s}.task-item:hover{border-color:#a7b7aa}.task-main{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:start;gap:12px}.task-complete{width:23px;height:23px;margin-top:2px;border:1.5px solid #9bada0;border-radius:7px;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;padding:2px}.task-complete svg{width:16px;height:16px}.task-complete.is-done{background:#285447;border-color:#285447}.task-title-button{padding:0;border:0;background:none;text-align:left;font:inherit;font-size:1.05rem;font-weight:600;color:inherit;cursor:pointer;line-height:1.5;overflow-wrap:anywhere}.task-item.completed .task-title-button{text-decoration:line-through;color:#7b857b}.task-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:9px;font-size:.85rem}.task-course{display:inline-flex;align-items:center;gap:6px}.task-course::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--course-color)}.task-meta .task-date{color:#6b746a}.task-meta .overdue{color:#a64939}.task-priority{border:0;background:none;color:#8d9484;cursor:pointer;display:grid;place-items:center;width:29px;height:29px;padding:5px;border-radius:7px}.task-priority svg{width:18px;height:18px}.task-priority.important{color:#a77b2d}.task-priority.important svg{fill:currentColor;fill-opacity:.15}.task-subline{margin:15px 0 0 38px;display:flex;align-items:center;gap:12px}.task-subline .progress{height:5px;flex:1;background:#e3e8df;border-radius:5px;overflow:hidden}.task-subline .progress span{display:block;height:100%;background:var(--course-color,#416659);border-radius:5px}.task-subline small{min-width:38px;text-align:right;font-size:.82rem;color:#677669}.task-row-actions{display:flex;align-items:center;gap:5px}.task-row-actions .icon-btn{width:31px;height:31px}.task-row-actions svg{width:16px;height:16px}.task-phase{font-size:.8rem;padding:3px 8px;border-radius:4px;background:#eaf0e8;color:#456351}.task-phase.urgent{background:#f5e4dc;color:#9a503f}.task-phase.quick{background:#f2e9d0;color:#926e31}.task-phase.later{background:#eeeae2;color:#777265}.task-step-toggle{margin:11px 0 0 38px;font-size:.85rem;border:0;background:none;color:#647a65;cursor:pointer;padding:2px 0;text-align:left}.task-step-list{margin:10px 0 0 38px;padding:13px 15px;background:#f2f4ed;border-radius:9px;display:grid;gap:10px}.task-step-list label{display:flex;gap:10px;align-items:start;font-size:.9rem;line-height:1.45;cursor:pointer}.task-step-list input{margin-top:3px;accent-color:#285447;flex:0 0 auto}.task-step-list .done{text-decoration:line-through;color:#859082}.task-notes{font-size:.88rem;line-height:1.6;color:#6f796d;margin:10px 0 0 38px;white-space:pre-wrap;overflow-wrap:anywhere}.task-blank{padding:48px 24px;text-align:center}.task-blank .blank-icon{width:54px;height:54px;margin:0 auto 16px;background:#e6ece0;border-radius:50%;display:grid;place-items:center;color:#5b7357}.task-blank svg{width:25px;height:25px}.task-blank h3{margin:0 0 8px;font-size:1.2rem}.task-blank p{margin:0 0 20px;color:#6f796d}.task-editor-note{font-size:.85rem;color:#74816f;line-height:1.5;margin:5px 0 0}.task-editor-check{display:flex;align-items:center;gap:9px;padding:12px 14px;background:#edf1e7;border-radius:8px;cursor:pointer}.task-editor-check input{accent-color:#285447;width:17px;height:17px}.task-progress-edit{display:flex;align-items:center;gap:15px}.task-progress-edit input{flex:1;accent-color:#285447}.task-progress-edit output{min-width:44px;text-align:right;color:#3e6655}.task-editor-error{color:#a64939;font-size:.9rem;margin:10px 0 0}.task-item button:focus-visible,.task-workspace input:focus-visible,.task-workspace select:focus-visible{outline:2px solid #a77b2d;outline-offset:3px}
+    #task-manual-progress[hidden]{display:none}
+    @media(max-width:900px){.task-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.task-search{grid-column:1/-1}.task-intro h2{font-size:1.35rem}.task-total{padding:14px}.task-total strong{font-size:1.5rem}}
+    @media(max-width:580px){.task-totals{gap:8px}.task-total{display:grid;gap:7px;padding:13px 10px}.task-total strong{font-size:1.4rem}.task-total span{font-size:.8rem}.task-tools{padding:12px;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.task-search{grid-column:1/-1}.task-tools select:last-child{grid-column:1/-1}.task-item{padding:15px 12px}.task-main{grid-template-columns:23px minmax(0,1fr) auto;gap:9px}.task-row-actions{flex-direction:column;gap:3px}.task-row-actions .task-priority{margin-bottom:2px}.task-subline,.task-step-toggle,.task-step-list,.task-notes{margin-left:32px}.task-subline{gap:7px}.task-intro{align-items:start!important}.task-intro .btn{white-space:nowrap;font-size:.9rem}.task-meta{font-size:.8rem;gap:6px}}
+  </style>`;
+
+  function visibleTasks() {
+    const query = filters.search.trim().toLocaleLowerCase();
+    let tasks = App.state.tasks.filter(task => {
+      const done = percent(task) >= 100;
+      if (filters.status === 'pending' && done) return false;
+      if (filters.status === 'done' && !done) return false;
+      if (filters.course && task.courseId !== filters.course) return false;
+      if (!query) return true;
+      const text = [task.title, task.notes, courseOf(task)?.name, ...(task.steps || []).map(step => step.title)].join(' ').toLocaleLowerCase();
+      return text.includes(query);
+    });
+    const rank = { do: 0, plan: 1, quick: 2, later: 3 };
+    tasks.sort((a, b) => {
+      let diff = 0;
+      if (filters.sort === 'priority') diff = rank[Core.quadrant(a, App.state)] - rank[Core.quadrant(b, App.state)];
+      if (filters.sort === 'progress') diff = percent(b) - percent(a);
+      return diff || (dateOf(a) || '9999').localeCompare(dateOf(b) || '9999') || a.title.localeCompare(b.title, 'zh-Hant');
+    });
+    return tasks;
+  }
+
+  function dueText(task) {
+    const due = dateOf(task);
+    if (!due) return '<span class="task-date">未設定期限</span>';
+    const isDone = percent(task) >= 100;
+    const delta = Core.daysBetween(due, Core.today());
+    const label = delta < 0 ? `逾期 ${Math.abs(delta)} 天` : delta === 0 ? '今天到期' : delta === 1 ? '明天到期' : `${due.slice(5).replace('-', '/')} 到期`;
+    return `<span class="task-date ${delta < 0 && !isDone ? 'overdue' : ''}">${h(label)}${!task.due ? '（考試日）' : ''}</span>`;
+  }
+
+  function taskHTML(task) {
+    const course = courseOf(task), color = colorOf(course), p = percent(task), done = p >= 100;
+    const steps = task.steps || [];
+    const phase = quadrants[Core.quadrant(task, App.state)] || quadrants.later;
+    const isExpanded = expanded.has(task.id);
+    return `<article class="panel task-item${done ? ' completed' : ''}" style="--course-color:${color}" data-task-id="${h(task.id)}">
+      <div class="task-main">
+        <button type="button" class="task-complete${done ? ' is-done' : ''}" data-task-action="complete" data-task-id="${h(task.id)}" aria-label="${done ? '重開任務' : '完成任務'}：${h(task.title)}" aria-pressed="${done}">${done ? icon('check') : ''}</button>
+        <div><button type="button" class="task-title-button" data-task-action="edit" data-task-id="${h(task.id)}">${h(task.title)}</button>
+          <div class="task-meta"><span class="task-course">${h(course?.name || '一般任務')}</span><span class="task-phase ${phase[1]}">${done ? '已完成' : phase[0]}</span>${dueText(task)}<span class="muted">預估 ${h(task.estimate)} 分鐘</span></div>
+        </div>
+        <div class="task-row-actions">
+          <button type="button" class="task-priority${task.important ? ' important' : ''}" data-task-action="important" data-task-id="${h(task.id)}" aria-label="${task.important ? '取消重要標記' : '標記為重要'}：${h(task.title)}" aria-pressed="${!!task.important}" title="${task.important ? '重要任務' : '標記為重要'}">${icon('star')}</button>
+          ${!done ? `<button type="button" class="icon-btn" data-task-action="schedule" data-task-id="${h(task.id)}" aria-label="安排讀書時段：${h(task.title)}" title="安排讀書時段">${icon('calendar')}</button>` : ''}
+          <button type="button" class="icon-btn" data-task-action="edit" data-task-id="${h(task.id)}" aria-label="編輯任務：${h(task.title)}" title="編輯任務">${icon('edit')}</button>
+          <button type="button" class="icon-btn" data-task-action="delete" data-task-id="${h(task.id)}" aria-label="刪除任務：${h(task.title)}" title="刪除任務">${icon('trash')}</button>
+        </div>
+      </div>
+      <div class="task-subline"><div class="progress" role="progressbar" aria-label="${h(task.title)}的完成進度" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${p}%"></span></div><small>${Math.round(p)}%</small></div>
+      ${steps.length ? `<button type="button" class="task-step-toggle" data-task-action="expand" data-task-id="${h(task.id)}" aria-expanded="${isExpanded}">${isExpanded ? '收合' : '展開'}章節清單 · ${steps.filter(step => step.done).length} / ${steps.length} 完成</button>${isExpanded ? `<div class="task-step-list">${steps.map(step => `<label class="${step.done ? 'done' : ''}"><input type="checkbox" data-task-step="${h(step.id)}" data-task-id="${h(task.id)}" ${step.done ? 'checked' : ''}><span>${h(step.title)}</span></label>`).join('')}</div>` : ''}` : ''}
+      ${isExpanded && task.notes ? `<p class="task-notes">${h(task.notes)}</p>` : ''}
+    </article>`;
+  }
+
+  function listHTML(tasks) {
+    if (tasks.length) return tasks.map(taskHTML).join('');
+    const noTasks = !App.state.tasks.length;
+    return `<div class="panel task-blank"><div class="blank-icon">${icon('book')}</div><h3>${noTasks ? '從第一項小任務開始' : filters.status === 'pending' && !filters.search && !filters.course ? '待辦清單已經清空了' : '找不到符合條件的任務'}</h3><p>${noTasks ? '把章節、考古題或作業記下來，再安排讀書時間。' : '可以調整搜尋條件，或新增下一個學習目標。'}</p><button type="button" class="btn primary" data-task-action="new">${icon('plus')} 新增任務</button></div>`;
+  }
+
+  function render() {
+    if (filters.course && !App.state.courses.some(course => course.id === filters.course)) filters.course = '';
+    const total = App.state.tasks.length;
+    const done = App.state.tasks.filter(task => percent(task) >= 100).length;
+    const remaining = Math.ceil(App.state.tasks.reduce((sum, task) => sum + Core.remaining(task), 0));
+    const tasks = visibleTasks();
+    return `${styles}<section class="task-workspace" aria-label="任務清單">
+      <div class="task-intro"><div><p class="eyebrow">ONE TASK AT A TIME</p><h2>把大目標，拆成小進度</h2><p class="muted">所有任務會同步出現在行事曆與艾森豪矩陣。</p></div><button type="button" class="btn primary" data-task-action="new">${icon('plus')} 新增任務</button></div>
+      <div class="task-totals"><div class="panel task-total"><span>進行中的任務</span><strong>${total - done}</strong></div><div class="panel task-total"><span>已完成任務</span><strong>${done}</strong></div><div class="panel task-total"><span>預估剩餘讀書</span><strong>${Math.round(remaining / 6) / 10}<small style="font-size:.85rem;margin-left:4px">小時</small></strong></div></div>
+      <div class="panel task-tools"><label class="task-search">${icon('search')}<input type="search" id="task-search" value="${h(filters.search)}" placeholder="搜尋任務、章節或科目" aria-label="搜尋任務"></label>
+        <select id="task-course-filter" aria-label="依科目篩選"><option value="">全部科目</option>${App.state.courses.map(course => `<option value="${h(course.id)}"${filters.course === course.id ? ' selected' : ''}>${h(course.name)}</option>`).join('')}</select>
+        <select id="task-status-filter" aria-label="依完成狀態篩選"><option value="pending"${filters.status === 'pending' ? ' selected' : ''}>進行中</option><option value="all"${filters.status === 'all' ? ' selected' : ''}>全部任務</option><option value="done"${filters.status === 'done' ? ' selected' : ''}>已完成</option></select>
+        <select id="task-sort" aria-label="任務排序"><option value="priority"${filters.sort === 'priority' ? ' selected' : ''}>依優先順序</option><option value="due"${filters.sort === 'due' ? ' selected' : ''}>依截止日期</option><option value="progress"${filters.sort === 'progress' ? ' selected' : ''}>依完成進度</option></select>
+      </div>
+      <div class="task-result-line"><span id="task-result-count" class="muted">顯示 ${tasks.length} 項任務</span><span class="muted">星號代表重要任務</span></div>
+      <div id="task-list" class="task-list">${listHTML(tasks)}</div>
+    </section>`;
+  }
+
+  function updateList() {
+    const list = document.getElementById('task-list');
+    if (!list) return;
+    const tasks = visibleTasks();
+    list.innerHTML = listHTML(tasks);
+    const count = document.getElementById('task-result-count');
+    if (count) count.textContent = `顯示 ${tasks.length} 項任務`;
+  }
+
+  function bind() {
+    listeners?.abort();
+    listeners = new AbortController();
+    const root = document.getElementById('view');
+    if (!root) return;
+    const options = { signal: listeners.signal };
+    root.addEventListener('input', event => {
+      if (event.target.id === 'task-search') { filters.search = event.target.value; updateList(); }
+    }, options);
+    root.addEventListener('change', event => {
+      const target = event.target;
+      const filter = { 'task-course-filter': 'course', 'task-status-filter': 'status', 'task-sort': 'sort' }[target.id];
+      if (filter) { filters[filter] = target.value; updateList(); return; }
+      if (target.dataset.taskStep) {
+        const task = App.state.tasks.find(item => item.id === target.dataset.taskId);
+        const step = task?.steps?.find(item => item.id === target.dataset.taskStep);
+        if (!step) return;
+        step.done = target.checked;
+        App.save();
+        if (percent(task) >= 100) App.toast('這項任務已完成，做得很好。');
+      }
+    }, options);
+    root.addEventListener('click', event => {
+      const button = event.target.closest('[data-task-action]');
+      if (!button || !root.contains(button)) return;
+      const action = button.dataset.taskAction;
+      if (action === 'new') { open(); return; }
+      const task = App.state.tasks.find(item => item.id === button.dataset.taskId);
+      if (!task) return;
+      if (action === 'edit') { open(task.id); return; }
+      if (action === 'schedule') { App.openSchedule(task.id); return; }
+      if (action === 'expand') {
+        expanded.has(task.id) ? expanded.delete(task.id) : expanded.add(task.id);
+        updateList(); return;
+      }
+      if (action === 'important') { task.important = !task.important; App.save(); return; }
+      if (action === 'complete') {
+        const markDone = percent(task) < 100;
+        if (task.steps?.length) task.steps.forEach(step => { step.done = markDone; });
+        task.progress = markDone ? 100 : 0;
+        App.save(); App.toast(markDone ? '任務已完成，進度同步更新。' : '任務已重新開啟。'); return;
+      }
+      if (action === 'delete') {
+        const blocks = App.state.blocks.filter(block => block.taskId === task.id).length;
+        const logs = App.state.logs.filter(log => log.taskId === task.id).length;
+        App.confirm(`刪除「${task.title}」？這會同時移除 ${blocks} 個排程與 ${logs} 筆專注紀錄，此動作無法復原。`, () => {
+          App.state.tasks = App.state.tasks.filter(item => item.id !== task.id);
+          App.state.blocks = App.state.blocks.filter(block => block.taskId !== task.id);
+          App.state.logs = App.state.logs.filter(log => log.taskId !== task.id);
+          expanded.delete(task.id); App.save(); App.toast('任務已刪除。');
+        });
+      }
+    }, options);
+  }
+
+  function open(id) {
+    const existing = id ? App.state.tasks.find(task => task.id === id) : null;
+    if (id && !existing) { App.toast('找不到這項任務。'); return; }
+    const task = existing || { title: '', courseId: '', due: '', important: true, estimate: 60, spent: 0, progress: 0, steps: [], notes: '' };
+    const body = `<div class="form-grid">
+      <label class="field full">任務名稱<input id="task-editor-title" name="title" required maxlength="200" value="${h(task.title)}" placeholder="例如：微積分第 5 章習題"></label>
+      <label class="field">所屬科目<select name="courseId"><option value="">一般任務</option>${App.state.courses.map(course => `<option value="${h(course.id)}"${task.courseId === course.id ? ' selected' : ''}>${h(course.name)}</option>`).join('')}</select></label>
+      <label class="field">截止日期<input name="due" type="date" value="${h(task.due)}"><span class="task-editor-note">未填時，會以所屬科目的考試日期判斷緊急程度。</span></label>
+      <label class="field">預估總時間（分鐘）<input name="estimate" type="number" min="5" max="10000" step="5" required value="${h(task.estimate)}"></label>
+      <label class="task-editor-check"><input name="important" type="checkbox" ${task.important ? 'checked' : ''}>重要任務，優先安排讀書</label>
+      <label class="field full">章節／步驟清單<textarea id="task-editor-steps" name="steps" rows="5" maxlength="20000" placeholder="每行一項，例如：&#10;理解觀念&#10;主動回想&#10;練習考古題&#10;訂正錯題">${h((task.steps || []).map(step => step.title).join('\n'))}</textarea><span class="task-editor-note">每行一項，完成比例會依勾選數自動計算。保留同名步驟時，原本的完成狀態會一起保留。</span></label>
+      <label class="field full" id="task-manual-progress"${task.steps?.length ? ' hidden' : ''}>手動完成進度<div class="task-progress-edit"><input id="task-editor-progress" name="progress" type="range" min="0" max="100" step="5" value="${Math.round(percent(task))}"><output id="task-progress-output">${Math.round(percent(task))}%</output></div></label>
+      <label class="field full">筆記<textarea name="notes" rows="3" maxlength="10000" placeholder="教材頁碼、還不熟的觀念、錯題提醒…">${h(task.notes)}</textarea></label>
+    </div><p id="task-editor-error" class="task-editor-error" role="alert" hidden></p>`;
+    App.dialog(existing ? '編輯學習任務' : '新增學習任務', body, (data, form) => {
+      const title = String(data.get('title') || '').trim();
+      const estimate = Number(data.get('estimate'));
+      const courseId = String(data.get('courseId') || '');
+      const due = String(data.get('due') || '');
+      const lines = String(data.get('steps') || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      let error = '';
+      if (!title) error = '請填寫任務名稱。';
+      else if (!Number.isFinite(estimate) || estimate < 5 || estimate > 10000) error = '預估時間需介於 5 至 10,000 分鐘。';
+      else if (courseId && !App.state.courses.some(course => course.id === courseId)) error = '所選科目不存在，請重新選擇。';
+      else if (due && !/^\d{4}-\d{2}-\d{2}$/.test(due)) error = '請填寫有效的截止日期。';
+      else if (lines.length > 100) error = '單項任務最多可建立 100 個步驟，請拆分為數項任務。';
+      else if (lines.some(line => line.length > 200)) error = '每個步驟最多 200 個字。';
+      if (error) {
+        const errorElement = form?.querySelector('#task-editor-error') || document.getElementById('task-editor-error');
+        if (errorElement) { errorElement.textContent = error; errorElement.hidden = false; }
+        else App.toast(error);
+        return false;
+      }
+      const oldSteps = [...(existing?.steps || [])];
+      const steps = lines.map(line => {
+        const foundIndex = oldSteps.findIndex(step => step.title === line);
+        if (foundIndex >= 0) return oldSteps.splice(foundIndex, 1)[0];
+        return { id: Core.uid(), title: line, done: false };
+      });
+      const patch = { title, courseId, due, important: data.has('important'), estimate, steps, notes: String(data.get('notes') || '').trim(), progress: Math.max(0, Math.min(100, Number(data.get('progress')) || 0)) };
+      if (existing) Object.assign(existing, patch);
+      else App.state.tasks.push({ id: Core.uid(), spent: 0, ...patch });
+      App.save(); App.toast(existing ? '任務已更新。' : '已新增任務，可以開始安排讀書時間。');
+    }, { submitLabel: existing ? '儲存變更' : '新增任務', wide: true });
+    queueMicrotask(() => {
+      const steps = document.getElementById('task-editor-steps');
+      const progress = document.getElementById('task-editor-progress');
+      const manual = document.getElementById('task-manual-progress');
+      steps?.addEventListener('input', () => { if (manual) manual.hidden = !!steps.value.trim(); });
+      progress?.addEventListener('input', () => { const output = document.getElementById('task-progress-output'); if (output) output.textContent = `${progress.value}%`; });
+    });
+  }
+
+  globalThis.TaskViews = { render, bind, open };
+})();
+
+;
+(() => {
+  'use strict';
+  const palette = ['#365b47', '#aa7041', '#6b6392', '#43768a', '#aa5656', '#8b7b38'];
+  let expandedId = null;
+  const h = value => App.h(String(value ?? ''));
+  const safeColor = value => /^#[0-9a-f]{6}$/i.test(value || '') ? value : palette[0];
+  const number = value => Number.isFinite(Number(value)) ? Number(value) : 0;
+  const hours = minutes => `${(Math.max(0, number(minutes)) / 60).toFixed(1)} 小時`;
+  const addDate = (date, amount) => {
+    const day = new Date(`${date}T12:00:00`);
+    day.setDate(day.getDate() + amount);
+    return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+  };
+  const dueDate = course => {
+    if (!course.examDate) return '';
+    const previous = addDate(course.examDate, -1);
+    return previous >= Core.today() ? previous : course.examDate;
+  };
+  const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '') && value >= '2000-01-01' && value <= '2200-12-31' && addDate(value, 0) === value;
+  function examTimeRange(course) {
+    const start = course.examTime || '09:00';
+    const [hours, minutes] = start.split(':').map(Number);
+    const end = hours * 60 + minutes + (number(course.examDuration) || 120);
+    const endText = `${String(Math.floor(end / 60) % 24).padStart(2, '0')}:${String(end % 60).padStart(2, '0')}`;
+    return `${start}–${end >= 1440 ? '次日 ' : ''}${endText}`;
+  }
+  function stats(course) {
+    return Core.courseStats(App.state, course.id);
+  }
+  function countdown(course) {
+    if (!course.examDate) return {text: '尚未設定日期', type: 'past'};
+    const days = Core.daysBetween(course.examDate);
+    return days < 0 ? { text: '已結束', type: 'past' } : days === 0 ? { text: '今天考試', type: 'soon' } : { text: `倒數 ${days} 天`, type: days <= 3 ? 'soon' : '' };
+  }
+  function courseCard(course) {
+    const stat = stats(course);
+    const percent = Math.max(0, Math.min(100, Math.round(number(stat.progress))));
+    const tasks = App.state.tasks.filter(task => task.courseId === course.id);
+    const count = countdown(course);
+    const expanded = expandedId === course.id;
+    const color = safeColor(course.color);
+    return `<article class="panel subjects-card" style="--subject-color:${color}">
+      <div class="subjects-card-top"><span class="subjects-course-icon" aria-hidden="true">${App.icon('book')}</span><span class="subjects-countdown ${count.type}">${h(count.text)}</span></div>
+      <div class="subjects-title-row"><h2>${h(course.name)}</h2><button class="icon-btn" type="button" data-subject-action="edit" data-subject-id="${h(course.id)}" aria-label="編輯${h(course.name)}">${App.icon('edit')}</button></div>
+      <div class="subjects-exam-date">${App.icon('calendar')}<span>${h(Core.fmtDate(course.examDate))} · ${h(examTimeRange(course))}</span></div>
+      <div class="subjects-exam-meta"><span>${h(course.location || '尚未設定考場')}</span><span>${number(course.examDuration) || 120} 分鐘</span></div>
+      <div class="subjects-progress-heading"><span>備考進度</span><strong>${percent}<small>%</small></strong></div>
+      <div class="progress subjects-progress" role="progressbar" aria-label="${h(course.name)}備考進度" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percent}%;background:${color}"></span></div>
+      <div class="subjects-stat-row"><span>完成 <strong>${number(stat.done)} / ${number(stat.total)}</strong> 項</span><span>尚需 <strong>${hours(stat.remaining)}</strong></span></div>
+      ${course.scope ? `<p class="subjects-scope"><span>考試範圍</span>${h(course.scope)}</p>` : '<p class="subjects-scope muted">新增章節，讓考試範圍變成每天的進度。</p>'}
+      <div class="subjects-card-actions"><button class="btn ghost" type="button" data-subject-action="expand" data-subject-id="${h(course.id)}" aria-expanded="${expanded}">${expanded ? '收起任務' : `查看任務（${tasks.length}）`}</button><button class="btn" type="button" data-subject-action="chapters" data-subject-id="${h(course.id)}">${App.icon('plus')} 加入章節</button></div>
+      ${expanded ? `<div class="subjects-linked-tasks">${tasks.length ? tasks.map(task => {
+        const complete = Core.progress(task) >= 100;
+        return `<div class="subjects-linked-task ${complete ? 'is-done' : ''}"><button type="button" class="check ${complete ? 'checked' : ''}" data-subject-action="toggle-task" data-task-id="${h(task.id)}" aria-label="${complete ? '重新開始' : '完成'}${h(task.title)}" aria-pressed="${complete}">${complete ? App.icon('check') : ''}</button><button type="button" class="subjects-task-title" data-subject-action="task" data-task-id="${h(task.id)}"><span>${h(task.title)}</span><small>${Math.round(Core.progress(task))}% · ${hours(Core.remaining(task))}待完成</small></button></div>`;
+      }).join('') : '<p class="muted">還沒有章節任務，先加入考試範圍吧。</p>'}<div class="subjects-linked-footer">已投入 ${hours(stat.spent)}<button class="btn ghost" type="button" data-subject-action="new-task" data-subject-id="${h(course.id)}">新增任務</button></div></div>` : ''}
+    </article>`;
+  }
+  function render() {
+    const courses = [...App.state.courses].sort((a, b) => a.examDate.localeCompare(b.examDate));
+    const upcoming = courses.filter(course => course.examDate >= Core.today());
+    const remaining = courses.reduce((sum, course) => sum + number(stats(course).remaining), 0);
+    const completed = courses.reduce((sum, course) => sum + number(stats(course).done), 0);
+    return `<style>
+      .subjects-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}.subjects-summary>div{border-bottom:1px solid var(--line,#d9d3c2);padding:0 0 18px}.subjects-summary span{display:block;font-size:14px;color:var(--muted,#737566);margin-bottom:8px}.subjects-summary strong{font-size:27px;font-family:var(--font-serif,Georgia,'Noto Serif TC',serif);font-weight:600}.subjects-summary small{font-size:14px;margin-left:6px;font-weight:400}.subjects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.subjects-card{padding:24px;border-top:3px solid var(--subject-color)}.subjects-card-top,.subjects-title-row,.subjects-stat-row,.subjects-card-actions,.subjects-progress-heading,.subjects-exam-meta,.subjects-linked-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.subjects-course-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid color-mix(in srgb,var(--subject-color) 30%,transparent);border-radius:12px;color:var(--subject-color);background:color-mix(in srgb,var(--subject-color) 7%,transparent)}.subjects-course-icon svg{width:21px;height:21px}.subjects-countdown{font-size:14px;padding:6px 11px;border-radius:20px;background:color-mix(in srgb,var(--subject-color) 9%,transparent);color:var(--subject-color)}.subjects-countdown.soon{color:#9a472f;background:#9a472f12}.subjects-countdown.past{color:var(--muted,#737566);background:#77777710}.subjects-title-row{margin-top:18px}.subjects-title-row h2{font-size:24px;margin:0 0 12px;font-family:var(--font-serif,Georgia,'Noto Serif TC',serif);font-weight:600}.subjects-exam-date{display:flex;gap:8px;align-items:center;font-size:15px}.subjects-exam-date svg{width:16px;height:16px;color:var(--subject-color)}.subjects-exam-meta{margin:8px 0 24px;font-size:14px;color:var(--muted,#737566);padding-left:24px}.subjects-progress-heading{font-size:14px;margin-bottom:8px}.subjects-progress-heading strong{font-size:24px;color:var(--subject-color)}.subjects-progress-heading small{font-size:14px;font-weight:400;margin-left:2px}.subjects-progress{height:7px;border-radius:8px;overflow:hidden;background:#7b7a6415}.subjects-progress>span{display:block;height:100%;border-radius:inherit}.subjects-stat-row{font-size:14px;margin-top:10px;color:var(--muted,#737566)}.subjects-stat-row strong{font-weight:500;color:var(--ink,#313d32)}.subjects-scope{min-height:58px;font-size:14px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere;margin:20px 0}.subjects-scope>span{display:block;font-size:13px;letter-spacing:.07em;color:var(--muted,#737566);margin-bottom:4px}.subjects-card-actions{border-top:1px solid var(--line,#ded8c6);padding-top:17px}.subjects-card-actions .btn{font-size:14px}.subjects-linked-tasks{border-top:1px dashed var(--line,#ded8c6);margin-top:18px;padding-top:12px}.subjects-linked-task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line,#ded8c6)}.subjects-task-title{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;min-width:0;flex:1}.subjects-task-title>span{display:block;overflow-wrap:anywhere}.subjects-task-title>small{display:block;font-size:13px;margin-top:5px;color:var(--muted,#737566)}.subjects-linked-task.is-done .subjects-task-title>span{text-decoration:line-through;color:var(--muted,#737566)}.subjects-linked-footer{font-size:13px;color:var(--muted,#737566);padding-top:12px}.subjects-color-options{display:flex;flex-wrap:wrap;gap:10px}.subjects-color-option{position:relative;display:grid;place-items:center;width:34px;height:34px;cursor:pointer}.subjects-color-option input{position:absolute;inset:0;opacity:0;cursor:pointer}.subjects-color-option span{display:block;width:26px;height:26px;border-radius:50%;border:3px solid transparent;background:var(--choice);box-shadow:0 0 0 1px #00000018}.subjects-color-option input:checked+span{box-shadow:0 0 0 2px var(--choice);border-color:var(--page,#f9f7ee)}.subjects-color-option input:focus-visible+span{outline:2px solid var(--ink,#253d30);outline-offset:4px}.subjects-preview{border:1px dashed var(--line,#d9d2bf);border-radius:12px;padding:14px;font-size:14px;line-height:1.7;background:#62805f06}.subjects-preview ul{margin:8px 0 0;padding-left:21px}.subjects-dialog-hint{font-size:14px;line-height:1.7;color:var(--muted,#737566);margin:0 0 18px}.subjects-delete-row{margin-top:18px;border-top:1px solid var(--line,#ddd6c4);padding-top:16px}.subjects-delete-row button{color:#9a472f}.subjects-card .icon-btn{flex-shrink:0}.subjects-empty{padding:54px 20px;text-align:center}.subjects-empty h2{font-family:var(--font-serif,Georgia,serif);font-size:26px}.subjects-empty p{margin-bottom:24px;line-height:1.8;color:var(--muted,#737566)}
+      @media(max-width:760px){.subjects-grid{grid-template-columns:1fr}.subjects-card{padding:20px}.subjects-summary{gap:10px}.subjects-summary strong{font-size:22px}.subjects-summary small{display:block;margin:5px 0 0}.subjects-stat-row{gap:6px;font-size:13px}.subjects-summary span{font-size:13px}}
+    </style><div class="toolbar"><div><div class="eyebrow">EXAM COMPANION</div><h2>科目與段考</h2><p class="muted">從考試範圍出發，讓每一章都有自己的進度。</p></div><button class="btn primary" type="button" data-subject-action="create">${App.icon('plus')} 新增科目</button></div>
+      <div class="subjects-summary"><div><span>待迎接的考試</span><strong>${upcoming.length}<small>場</small></strong></div><div><span>剩餘預估投入</span><strong>${(remaining / 60).toFixed(1)}<small>小時</small></strong></div><div><span>已完成任務</span><strong>${completed}<small>項</small></strong></div></div>
+      ${courses.length ? `<div class="subjects-grid">${courses.map(courseCard).join('')}</div>` : `<div class="panel subjects-empty">${App.icon('book')}<h2>從第一門科目開始</h2><p>填上考試日期與章節，手札會幫你追蹤備考進度。<br>先知道終點，再安排每天的一小步。</p><button class="btn primary" type="button" data-subject-action="create">${App.icon('plus')} 建立第一門科目</button></div>`}`;
+  }
+  function chapterLines(text) {
+    return String(text || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  }
+  function addChapters(course, text, estimate) {
+    const existing = new Set(App.state.tasks.filter(task => task.courseId === course.id).map(task => task.title.trim().toLocaleLowerCase()));
+    let added = 0, skipped = 0;
+    for (const title of chapterLines(text)) {
+      const key = title.toLocaleLowerCase();
+      if (existing.has(key)) { skipped++; continue; }
+      existing.add(key);
+      App.state.tasks.push({id: Core.uid(), title: title.slice(0, 160), courseId: course.id, due: dueDate(course), important: true, estimate, spent: 0, progress: 0, steps: ['理解', '主動回想', '練習', '訂正'].map(phase => ({id: Core.uid(), title: phase, done: false})), notes: ''});
+      added++;
+    }
+    return {added, skipped};
+  }
+  function chapterCapacity(courseId, text) {
+    const names = new Set(App.state.tasks.filter(task => task.courseId === courseId).map(task => task.title.trim().toLocaleLowerCase()));
+    let count = 0;
+    for (const line of chapterLines(text)) {
+      const key = line.toLocaleLowerCase();
+      if (!names.has(key)) { names.add(key); count++; }
+    }
+    return App.state.tasks.length + count <= 5000;
+  }
+  function previewChapters(courseId) {
+    const area = document.querySelector('[data-subject-chapter-input]');
+    const preview = document.querySelector('[data-subject-chapter-preview]');
+    if (!area || !preview) return;
+    const update = () => {
+      const lines = chapterLines(area.value);
+      const existing = new Set(App.state.tasks.filter(task => task.courseId === courseId).map(task => task.title.trim().toLocaleLowerCase()));
+      const seen = new Set();
+      const list = lines.map(line => { const key = line.toLocaleLowerCase(); const duplicate = existing.has(key) || seen.has(key); seen.add(key); return {line, duplicate}; });
+      const count = list.filter(item => !item.duplicate).length;
+      preview.innerHTML = lines.length ? `<strong>將建立 ${count} 項任務</strong><ul>${list.slice(0, 8).map(item => `<li>${h(item.line)}${item.duplicate ? ' <span class="muted">（已存在，略過）</span>' : ''}</li>`).join('')}</ul>${lines.length > 8 ? `<p class="muted">另有 ${lines.length - 8} 行</p>` : ''}<div class="muted">每項包含理解、主動回想、練習、訂正四個步驟。</div>` : '每行輸入一章，這裡會預覽將建立的任務。';
+    };
+    area.addEventListener('input', update);
+    update();
+  }
+  function chaptersDialog(id) {
+    const course = App.state.courses.find(item => item.id === id);
+    if (!course) return;
+    App.dialog(`加入章節 · ${course.name}`, `<p class="subjects-dialog-hint">每行建立一項重要任務，截止日預設為考試前一天。同科目同名章節會自動略過。</p><div class="form-grid"><label class="field full"><span>章節名稱（每行一章）</span><textarea name="chapters" rows="6" maxlength="16000" required data-subject-chapter-input placeholder="第 1 章：極限與連續\n第 2 章：微分的應用"></textarea></label><label class="field"><span>每章預估時間（分鐘）</span><input name="chapterEstimate" type="number" min="15" max="1440" step="5" value="120" required></label><div class="subjects-preview full" data-subject-chapter-preview></div></div>`, data => {
+      const lines = chapterLines(data.get('chapters'));
+      const estimate = Number(data.get('chapterEstimate'));
+      if (!lines.length || lines.some(line => line.length > 160)) { App.toast('請輸入章節，每行最多 160 字。'); return false; }
+      if (lines.length > 100) { App.toast('一次最多新增 100 個章節。'); return false; }
+      if (!chapterCapacity(id, data.get('chapters'))) { App.toast('任務總數最多 5000 項，請先整理舊任務。'); return false; }
+      if (!Number.isFinite(estimate) || estimate < 15 || estimate > 1440) { App.toast('每章預估時間須為 15 至 1440 分鐘。'); return false; }
+      const result = addChapters(course, data.get('chapters'), estimate);
+      if (!result.added) { App.toast('這些章節已存在，請換一個章節名稱。'); return false; }
+      expandedId = id;
+      App.save();
+      App.toast(`已新增 ${result.added} 項章節任務${result.skipped ? `，略過 ${result.skipped} 項重複內容` : ''}`);
+    }, {submitLabel: '建立章節任務', wide: true});
+    previewChapters(id);
+  }
+  function deleteCourse(id) {
+    const course = App.state.courses.find(item => item.id === id);
+    if (!course) return;
+    const taskIds = new Set(App.state.tasks.filter(task => task.courseId === id).map(task => task.id));
+    App.confirm(`刪除「${course.name}」？這也會刪除其 ${taskIds.size} 項任務、相關讀書時段與專注紀錄，無法復原。建議先在設定匯出備份。`, () => {
+      App.state.courses = App.state.courses.filter(item => item.id !== id);
+      App.state.tasks = App.state.tasks.filter(task => !taskIds.has(task.id));
+      App.state.blocks = App.state.blocks.filter(block => !taskIds.has(block.taskId));
+      App.state.logs = (App.state.logs || []).filter(log => !taskIds.has(log.taskId));
+      if (expandedId === id) expandedId = null;
+      App.closeDialog();
+      App.save();
+      App.toast('已刪除科目及其關聯資料');
+    });
+  }
+  function open(id) {
+    const course = id ? App.state.courses.find(item => item.id === id) : null;
+    if (id && !course) return;
+    const isNew = !course;
+    if (isNew && App.state.courses.length >= 200) { App.toast('科目最多 200 門，請先整理舊科目。'); return; }
+    const value = course || {name: '', color: palette[App.state.courses.length % palette.length], examDate: addDate(Core.today(), 14), examTime: '09:00', examDuration: 120, location: '', scope: ''};
+    App.dialog(isNew ? '新增科目與段考' : `編輯科目 · ${value.name}`, `<div class="form-grid"><label class="field full"><span>科目名稱</span><input name="name" value="${h(value.name)}" maxlength="80" required placeholder="例如：微積分（一）"></label><label class="field"><span>考試日期</span><input name="examDate" type="date" value="${h(value.examDate)}" required></label><label class="field"><span>開始時間</span><input name="examTime" type="time" value="${h(value.examTime || '09:00')}" required></label><label class="field"><span>考試長度（分鐘）</span><input name="examDuration" type="number" min="15" max="480" step="5" value="${number(value.examDuration) || 120}" required></label><label class="field"><span>考場</span><input name="location" value="${h(value.location)}" maxlength="120" placeholder="例如：綜合大樓 302"></label><div class="field full"><span>科目顏色</span><div class="subjects-color-options">${[...new Set([...palette, safeColor(value.color)])].map((color, index) => `<label class="subjects-color-option" style="--choice:${color}" title="色彩 ${index + 1}"><input type="radio" name="color" value="${color}" ${safeColor(value.color) === color ? 'checked' : ''} aria-label="色彩 ${index + 1}"><span></span></label>`).join('')}</div></div><label class="field full"><span>考試範圍與備註</span><textarea name="scope" rows="3" maxlength="2000" placeholder="章節、題型或需要特別加強的部分">${h(value.scope)}</textarea></label><label class="field full"><span>${isNew ? '一起建立章節任務（選填，每行一章）' : '額外加入新章節（選填，既有任務不變）'}</span><textarea name="chapters" rows="3" maxlength="16000" data-subject-chapter-input placeholder="第 1 章：極限與連續\n第 2 章：微分的應用"></textarea></label><label class="field"><span>每個新章節預估時間（分鐘）</span><input type="number" name="chapterEstimate" value="120" min="15" max="1440" step="5" required></label><div class="subjects-preview full" data-subject-chapter-preview></div></div>${!isNew ? `<div class="subjects-delete-row"><button type="button" class="btn ghost" data-subject-dialog-delete="${h(id)}">${App.icon('trash')} 刪除科目與關聯資料</button></div>` : ''}`, data => {
+      const name = String(data.get('name') || '').trim();
+      const examDate = String(data.get('examDate') || '');
+      const examTime = String(data.get('examTime') || '');
+      const examDuration = Number(data.get('examDuration'));
+      const estimate = Number(data.get('chapterEstimate'));
+      const chapterText = String(data.get('chapters') || '');
+      if (!name) { App.toast('請填寫科目名稱。'); return false; }
+      if (!validDate(examDate) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(examTime)) { App.toast('請填寫有效的考試日期與時間。'); return false; }
+      if (!Number.isFinite(examDuration) || examDuration < 15 || examDuration > 480) { App.toast('考試長度須為 15 至 480 分鐘。'); return false; }
+      if (!Number.isFinite(estimate) || estimate < 15 || estimate > 1440) { App.toast('每章預估時間須為 15 至 1440 分鐘。'); return false; }
+      if (chapterLines(chapterText).some(line => line.length > 160)) { App.toast('章節名稱每行最多 160 字。'); return false; }
+      if (chapterLines(chapterText).length > 100) { App.toast('一次最多新增 100 個章節。'); return false; }
+      if (!chapterCapacity(course?.id || '', chapterText)) { App.toast('任務總數最多 5000 項，請先整理舊任務。'); return false; }
+      const next = {...(course || {}), id: course ? course.id : Core.uid(), name, color: safeColor(String(data.get('color'))), examDate, examTime, examDuration, location: String(data.get('location') || '').trim(), scope: String(data.get('scope') || '').trim()};
+      if (course) Object.assign(course, next); else App.state.courses.push(next);
+      const result = addChapters(next, chapterText, estimate);
+      if (result.added) expandedId = next.id;
+      App.save();
+      App.toast(`${isNew ? '已新增科目' : '已更新科目'}${result.added ? `，建立 ${result.added} 項章節任務` : ''}${result.skipped ? `，略過 ${result.skipped} 項重複章節` : ''}`);
+    }, {submitLabel: isNew ? '建立科目' : '儲存科目', wide: true});
+    previewChapters(course?.id || '');
+    const remove = document.querySelector('[data-subject-dialog-delete]');
+    if (remove) remove.addEventListener('click', () => deleteCourse(id));
+  }
+  function toggleTask(id) {
+    const task = App.state.tasks.find(item => item.id === id);
+    if (!task) return;
+    const done = Core.progress(task) >= 100;
+    if (task.steps?.length) task.steps.forEach(step => { step.done = !done; });
+    task.progress = done ? 0 : 100;
+    App.save();
+    App.toast(done ? '任務已恢復進行中' : '完成一項備考任務');
+  }
+  function bind() {
+    const view = document.getElementById('view');
+    if (!view) return;
+    view.querySelectorAll('[data-subject-action]').forEach(button => button.addEventListener('click', () => {
+      const action = button.dataset.subjectAction;
+      const id = button.dataset.subjectId;
+      if (action === 'create') open();
+      if (action === 'edit') open(id);
+      if (action === 'chapters') chaptersDialog(id);
+      if (action === 'expand') { expandedId = expandedId === id ? null : id; App.save(); }
+      if (action === 'task') TaskViews.open(button.dataset.taskId);
+      if (action === 'toggle-task') toggleTask(button.dataset.taskId);
+      if (action === 'new-task') {
+        TaskViews.open();
+        const select = document.querySelector('select[name="courseId"]');
+        if (select) { select.value = id; select.dispatchEvent(new Event('change', {bubbles: true})); }
+      }
+    }));
+  }
+  globalThis.SubjectViews = {render, bind, open};
+})();
+
+;
+(() => {
+'use strict';
+const paths={book:'M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4z M20 4h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3z',calendar:'M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16 M8 14h2 M14 14h2 M8 18h2',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',list:'M9 5h12 M9 12h12 M9 19h12 M3 5l1 1 2-3 M3 12l1 1 2-3 M3 19l1 1 2-3',home:'M3 10l9-7 9 7 M5 9v12h14V9 M10 21v-7h4v7',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M9 3h6l1 3 3 1 2 5-2 2-1 4-4 3-3-2-4 1-3-4 1-4-2-3 3-3z',plus:'M12 5v14 M5 12h14',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 2',check:'M5 12l4 4L19 6',star:'m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z',edit:'M14 5l5 5 M4 20l4-1 12-12-4-4L4 15z',trash:'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',search:'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14 M15 15l6 6',more:'M5 12h.01 M12 12h.01 M19 12h.01',spark:'m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z M20 2v4 M18 4h4',leaf:'M4 21C4 9 9 3 21 3c0 12-6 17-14 14 M4 21l11-11',chevron:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',download:'M12 3v12 M7 10l5 5 5-5 M4 17v4h16v-4',upload:'M12 16V4 M7 9l5-5 5 5 M4 17v4h16v-4',play:'m8 4 12 8-12 8z',pause:'M8 5v14 M16 5v14',menu:'M3 6h18 M3 12h18 M3 18h18',close:'m6 6 12 12 M6 18 18 6',shield:'m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6z M8 12l3 3 5-6',target:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10 M12 11v2'};
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]||paths.book}"/></svg>`;
+const names={overview:'今日作戰室',calendar:'行事曆',matrix:'艾森豪矩陣',tasks:'任務清單',subjects:'科目與段考',settings:'設定與備份'};
+const subtitles={overview:'好好安排今天，慢慢完成整個學期。',calendar:'讓重要的事，在一天裡有自己的位置。',matrix:'先看重要性，再決定今天從哪裡開始。',tasks:'把考試範圍，拆成可以完成的小步驟。',subjects:'掌握每門科目的考試日期與準備進度。',settings:'調整讀書節奏，照顧你的學習紀錄。'};
+let view='overview',selected=Core.today(),calMode='week',toastTimeout,submitHandler,dialogGeneration=0,timer=null,unsavedError='',readError='';
+const state=Core.load();
+readError=Core.lastError;
+const App=globalThis.App={state,h,icon,save,toast,dialog,closeDialog,confirm:askConfirm,navigate,openSchedule,render};
+const $=s=>document.querySelector(s);
+const courseFor=t=>state.courses.find(c=>c.id===t?.courseId);
+const taskFor=id=>state.tasks.find(t=>t.id===id);
+const colorFor=b=>b.kind==='exam'?'#a17a36':courseFor(taskFor(b.taskId))?.color||(b.kind==='event'?'#718394':'#416856');
+const minutes=s=>{const [hh,mm]=s.split(':').map(Number);return hh*60+mm};
+const time=n=>`${n>=1440?'次日 ':''}${String(Math.floor((n%1440)/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
+const hours=n=>(n/60).toFixed(1);
+const dayName=d=>['日','一','二','三','四','五','六'][new Date(d+'T12:00:00').getDay()];
+const dayLabel=d=>d?`${Number(d.slice(5,7))}月${Number(d.slice(8))}日`:'未設日期';
+const allBlocks=()=>[...state.blocks,...Core.examBlocks(state).map(b=>({...b,location:state.courses.find(c=>c.id===b.courseId)?.location||''}))];
+const pending=()=>state.tasks.filter(t=>Core.progress(t)<100);
+function toast(text){const el=$('#toast');el.textContent=unsavedError?'變更尚未儲存：請重試儲存或立即匯出備份。':text;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),4200)}
+function save(){try{if(readError)throw Error('原存檔讀取失敗，已保護原始資料；請先處理備份或明確重建手札。');Core.save(state);unsavedError='';render();return true}catch(e){unsavedError=e.message;render();toast('儲存失敗');return false}}
+function dialog(title,body,onSubmit,options={}){dialogGeneration++;$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=body;$('#dialog-error').textContent='';$('#dialog-submit').textContent=options.submitLabel||'儲存';$('#editor').classList.toggle('wide',!!options.wide);submitHandler=onSubmit;if(!$('#editor').open)$('#editor').showModal();}
+function closeDialog(){$('#editor').close();submitHandler=null;$('#dialog-error').textContent=''}
+function askConfirm(text,callback){dialog('確認操作',`<p style="white-space:pre-line;line-height:1.8">${h(text)}</p>`,()=>callback(),{submitLabel:'確認'});}
+function navigate(next){if(!names[next])return;view=next;render();window.scrollTo({top:0,behavior:'instant'})}
+function toggleTask(id){const t=taskFor(id);if(!t)return;const next=Core.progress(t)>=100?false:true;t.progress=next?100:0;t.steps.forEach(s=>s.done=next);save();toast(next?'任務完成，一小步也值得記下。':'任務已重新開啟')}
+function heading(){return `<div class="heading"><div><p class="eyebrow">${view==='overview'?'YOUR DAILY CHAPTER':'STUDY GRIMOIRE'}</p><h1>${names[view]}</h1><p>${subtitles[view]}</p></div>${view==='overview'||view==='calendar'||view==='matrix'?`<div class="row"><button class="btn ghost" data-action="auto-plan">${icon('spark')} 自動排程</button><button class="btn primary" data-action="new-task">${icon('plus')} 新增任務</button></div>`:''}</div>`}
+function render(){
+  const nav=[['overview','home'],['calendar','calendar'],['matrix','grid'],['tasks','list'],['subjects','book']];
+  $('#app').innerHTML=`<div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-mark">${icon('book')}</div><div><div class="brand-name">學習手札</div><div class="brand-sub">THE STUDY GRIMOIRE</div></div></div><div class="nav-label">我的學習空間</div><nav class="nav" aria-label="主要導覽">${nav.map(([v,i])=>`<button data-nav="${v}" class="${view===v?'active':''}" ${view===v?'aria-current="page"':''}>${icon(i)}<span>${names[v]}</span>${v==='tasks'?`<span class="count">${pending().length}</span>`:''}</button>`).join('')}</nav><div class="sidebar-bottom"><div class="quote">${icon('leaf')}<p>進度不必完美，<br>只要今天比昨天<br>再往前一點。</p><small>一頁一頁，寫下你的學期。</small></div><nav class="nav" style="margin-top:20px"><button data-nav="settings" class="${view==='settings'?'active':''}">${icon('settings')}<span>設定與備份</span></button></nav><div class="saved">${icon('shield')} 資料保存於此瀏覽器</div></div></aside><main class="main"><header class="topbar"><div class="row"><button class="icon-btn mobile-menu" data-action="menu" aria-label="開啟導覽">${icon('menu')}</button><div class="crumb">我的學習空間 <span>/</span> <span>${names[view]}</span></div></div><div class="topbar-actions"><span class="date-label">${Core.today().slice(0,4)}年 ${dayLabel(Core.today())} · 星期${dayName(Core.today())}</span><button class="btn ghost" data-action="focus">${icon('clock')} 專注一下</button><div class="avatar" aria-label="我的手札">學</div></div></header>${heading()}${state.demo?`<div class="demo-banner"><span>目前是範例手札，可以先試用排程，再換成你的科目與考試。</span><button class="text-btn" data-action="clear-demo">建立我的手札</button></div>`:''}<section id="view">${view==='overview'?overview():view==='calendar'?calendarView():view==='matrix'?matrixView():view==='tasks'?TaskViews.render():view==='subjects'?SubjectViews.render():settingsView()}</section><div class="footer-note">學習手札 · 留一點時間給進度，也留一點時間給自己。</div></main></div>`;
+  if(unsavedError||readError) $('.heading').insertAdjacentHTML('afterend',`<div class="notice warn" style="margin-bottom:20px" role="alert"><strong>${readError?'原存檔讀取失敗，原始資料受到保護。':'變更尚未儲存，重新載入前請先備份。'}</strong><p style="margin:6px 0 12px">${h(unsavedError||readError)}</p><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-action="retry-save">重試儲存</button><button class="btn sm" data-action="export">匯出目前手札</button>${readError?'<button class="btn sm" data-action="export-original">匯出原存檔</button>':''}</div></div>`);
+  if(view==='tasks')TaskViews.bind();if(view==='subjects')SubjectViews.bind();bindCalendar();updateTimer();
+}
+function summaryStats(){const tasks=state.tasks,done=tasks.filter(t=>Core.progress(t)>=100).length;const weight=tasks.reduce((n,t)=>n+t.estimate,0);const progress=weight?Math.round(tasks.reduce((n,t)=>n+t.estimate*Core.progress(t),0)/weight):0;const urgent=pending().filter(t=>['do','quick'].includes(Core.quadrant(t,state))).length;const logged=state.logs.filter(l=>l.date===Core.today()).reduce((n,l)=>n+l.minutes,0);const upcoming=state.courses.filter(c=>c.examDate>=Core.today()).sort((a,b)=>a.examDate.localeCompare(b.examDate));return{done,progress,urgent,logged,upcoming}}
+function overview(){const s=summaryStats(),next=s.upcoming[0],week=Core.monday(selected);const blocks=allBlocks().filter(b=>b.date===selected).sort((a,b)=>a.start.localeCompare(b.start));const queue=pending().sort((a,b)=>{const ranks={do:0,plan:1,quick:2,later:3};return ranks[Core.quadrant(a,state)]-ranks[Core.quadrant(b,state)]||(a.due||'9999').localeCompare(b.due||'9999')}).slice(0,4);
+return `<div class="hero"><div class="hero-copy"><div class="hero-art">${icon('book')}</div><p class="eyebrow">A LITTLE PROGRESS, EVERY DAY</p><h2>每一步，都離從容應考更近。</h2><p>${next?`下一場是 <b>${h(next.name)}</b>，還有 <b>${Core.daysBetween(next.examDate)}</b> 天。從一個章節開始，讓今天的努力有方向。`:'先寫下科目與考試日期，讓備考的每一小步都有方向。'}</p><button class="btn primary" data-action="${next?'auto-plan':'new-course'}">${icon(next?'spark':'plus')} ${next?'安排接下來的進度':'加入第一門科目'}</button></div><div class="hero-progress"><div class="ring" style="--p:${s.progress}"><div><strong>${s.progress}<span style="font-size:15px">%</span></strong><small>整體備考進度</small></div></div><div><strong>你的學期，持續前進</strong><p>已完成 ${s.done} / ${state.tasks.length} 項任務<br>一點一滴，都算數。</p></div></div></div><div class="stats-grid">${[['calendar','下一場考試',next?Core.daysBetween(next.examDate):'—','天後'],['list','待完成任務',pending().length,'項'],['target','緊急待辦',s.urgent,'項'],['clock','今日專注',s.logged,'分鐘']].map(([i,l,v,u])=>`<div class="stat"><span class="stat-icon">${icon(i)}</span><div><div class="label">${l}</div><div class="value">${v}<small>${u}</small></div></div></div>`).join('')}</div><div class="dashboard-grid"><section class="panel"><div class="panel-head"><div class="row"><h2>本週讀書計畫</h2><span class="muted">${dayLabel(week)} – ${dayLabel(Core.dateAdd(week,6))}</span></div><div class="row"><button class="icon-btn" data-action="week-prev" aria-label="上一週">${icon('left')}</button><button class="icon-btn" data-action="week-next" aria-label="下一週">${icon('chevron')}</button></div></div><div class="week-strip">${Array.from({length:7},(_,i)=>{const d=Core.dateAdd(week,i);return `<button class="day-select ${selected===d?'active':''}" data-select-day="${d}" aria-label="${dayLabel(d)}星期${dayName(d)}"><small>${dayName(d)}</small><strong>${Number(d.slice(8))}</strong><span class="day-dot ${allBlocks().some(b=>b.date===d)?'':'none'}"></span></button>`}).join('')}</div><div class="agenda">${blocks.length?blocks.map(agendaRow).join(''):`<div class="empty">${icon('calendar')}${dayLabel(selected)}還沒有安排<br><button class="text-btn" style="margin-top:12px" data-action="new-block">新增一個讀書時段</button></div>`}</div><div class="panel-head" style="border-bottom:0;border-top:1px solid var(--line);padding:11px 20px"><span class="mini-date">${dayLabel(selected)} · ${blocks.filter(b=>b.kind==='study').reduce((n,b)=>n+b.minutes,0)} 分鐘讀書計畫</span><button class="text-btn" data-nav="calendar">查看完整行事曆</button></div></section><section class="panel"><div class="panel-head"><h2>優先推進</h2><button class="text-btn" data-nav="tasks">全部任務</button></div><div class="panel-body" style="padding-top:0;padding-bottom:7px">${queue.length?queue.map(taskRow).join(''):`<div class="empty">${icon('check')}現在沒有待辦，給自己一點休息。</div>`}</div><div style="padding:8px 20px 17px"><button class="btn ghost" style="width:100%;font-size:13px" data-nav="matrix">${icon('grid')} 用艾森豪矩陣整理優先順序</button></div></section></div><div class="section-title"><div class="row"><h2>段考進度</h2><span class="muted" style="font-size:13px">每一科，都有自己的節奏</span></div><button class="text-btn" data-nav="subjects">管理科目</button></div><div class="course-grid">${state.courses.length?state.courses.map(courseMini).join(''):`<div class="panel empty" style="grid-column:1/-1">先新增一門科目，就能追蹤段考準備進度。<br><button class="btn primary" style="margin-top:15px" data-action="new-course">${icon('plus')} 新增科目</button></div>`}</div>`}
+function courseMini(c){const s=Core.courseStats(state,c.id),days=c.examDate?Core.daysBetween(c.examDate):null;return `<article class="panel course-mini" style="--c:${c.color}"><div class="row between"><span class="course-symbol">${icon('book')}</span><span class="chip ${days!==null&&days<=3?'rust':''}">${days===null?'未設考試':days<0?'已結束':days===0?'今天考試':`倒數 ${days} 天`}</span></div><h3>${h(c.name)}</h3><p>${dayLabel(c.examDate)} · ${h(c.examTime)}</p><div class="progress"><span style="width:${Math.round(s.progress)}%;background:${c.color}"></span></div><div class="row between"><span>完成 ${s.done} / ${s.total} 項</span><strong style="color:${c.color}">${Math.round(s.progress)}%</strong></div></article>`}
+function taskRow(t){const c=courseFor(t),q=Core.quadrant(t,state),due=t.due||c?.examDate;return `<div class="task-row"><button class="check ${Core.progress(t)>=100?'checked':''}" data-toggle-task="${h(t.id)}" aria-label="切換完成：${h(t.title)}">${Core.progress(t)>=100?icon('check'):''}</button><div class="task-flex"><button class="title-btn" data-edit-task="${h(t.id)}">${h(t.title)}</button><p><span class="tag" style="--c:${c?.color||'#738265'}">${h(c?.name||'一般任務')}</span> · ${due?dayLabel(due)+'到期':'未設期限'}</p></div>${q==='do'?'<span class="chip red">立刻做</span>':''}<button class="icon-btn" data-schedule-task="${h(t.id)}" aria-label="安排${h(t.title)}">${icon('calendar')}</button></div>`}
+function agendaRow(b){return `<div class="agenda-row ${b.done?'done':''}"><div class="agenda-time">${h(b.start)}<br><small style="font-size:11px">${time(minutes(b.start)+b.minutes)}</small></div><div class="agenda-item" style="--c:${colorFor(b)}"><button class="agenda-click" ${b.kind==='exam'?`data-exam="${h(b.id.slice(5))}"`:`data-edit-block="${h(b.id)}"`}><strong>${h(b.title)}</strong><small>${b.kind==='exam'?'段考 · '+h(b.location||'請確認考場'):b.kind==='event'?'個人行程':h(courseFor(taskFor(b.taskId))?.name||'讀書計畫')+' · '+b.minutes+' 分鐘'}${b.done?' · 已完成':''}</small></button></div>${b.kind==='study'?`<button class="check ${b.done?'checked':''}" data-complete-block="${h(b.id)}" aria-label="${b.done?'取消完成':'完成'}讀書時段">${b.done?icon('check'):''}</button>`:''}</div>`}
+function matrixView(){const qs=[['do','立刻做','重要且緊急','#a35b46'],['plan','排進行事曆','重要，不緊急','#3d7059'],['quick','快速處理','緊急，不重要','#a4833f'],['later','稍後再做','不緊急，不重要','#7d8093']];return `<p class="matrix-hint">緊急程度依期限自動判斷：${state.settings.urgentDays} 天內到期或逾期即為緊急。重要性由你決定；點星號可切換。</p><div class="matrix-grid">${qs.map(([q,title,sub,color])=>{const tasks=pending().filter(t=>Core.quadrant(t,state)===q).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));return `<section class="matrix-cell" style="--c:${color}"><div class="row between"><div><h2>${title}</h2><p class="matrix-sub">${sub}</p></div><span class="chip" style="color:${color}">${tasks.length} 項</span></div>${tasks.length?tasks.map(t=>`<div class="task-row"><button class="icon-btn" data-important="${h(t.id)}" aria-label="${t.important?'取消重要':'標為重要'}" aria-pressed="${t.important}" style="color:${t.important?'#a4833f':'#9ca48e'}">${icon('star')}</button><div class="task-flex"><button class="title-btn" data-edit-task="${h(t.id)}">${h(t.title)}</button><p>${h(courseFor(t)?.name||'一般任務')} · ${t.due?dayLabel(t.due)+'到期':'依考試日判斷'} · 剩餘 ${Math.ceil(Core.remaining(t))} 分鐘</p></div><button class="icon-btn" data-schedule-task="${h(t.id)}" aria-label="安排讀書時段">${icon('calendar')}</button></div>`).join(''):'<div class="empty">這個象限目前沒有任務</div>'}</section>`}).join('')}</div>`}
+function calendarView(){const start=Core.monday(selected),month=selected.slice(0,7);return `<div class="toolbar"><div class="row"><button class="icon-btn" data-action="cal-prev" aria-label="上一${calMode==='week'?'週':'月'}">${icon('left')}</button><h2 class="calendar-date-title">${calMode==='week'?`${dayLabel(start)} – ${dayLabel(Core.dateAdd(start,6))}`:`${month.slice(0,4)} 年 ${Number(month.slice(5))} 月`}</h2><button class="icon-btn" data-action="cal-next" aria-label="下一${calMode==='week'?'週':'月'}">${icon('chevron')}</button></div><button class="btn sm ghost" data-action="today">今天</button><div style="flex:1"></div><div class="segmented"><button class="${calMode==='week'?'active':''}" data-cal-mode="week">週</button><button class="${calMode==='month'?'active':''}" data-cal-mode="month">月</button></div><button class="btn" data-action="new-block">${icon('plus')} 新增時段</button><button class="icon-btn" data-action="ics" aria-label="匯出行事曆">${icon('download')}</button></div><div class="panel calendar-shell">${calMode==='week'?weekCalendar(start):monthCalendar(month)}<div class="calendar-legend">${state.courses.map(c=>`<span class="tag" style="--c:${c.color}">${h(c.name)}</span>`).join('')}<span class="tag" style="--c:#718394">個人行程</span><span class="tag" style="--c:#a17a36">考試</span></div></div><p class="muted" style="font-size:13px;margin-top:13px">週曆可點空白處新增、拖曳讀書時段調整時間。考試日期請至「科目與段考」修改。顯示時段 08:00–24:00。</p>`}
+function weekCalendar(start){const blocks=allBlocks();return `<div class="calendar-scroll"><div class="timeline"><div class="time-col">${Array.from({length:16},(_,i)=>`<span style="top:${i*48}px">${String(i+8).padStart(2,'0')}:00</span>`).join('')}</div>${Array.from({length:7},(_,i)=>{const d=Core.dateAdd(start,i);return `<div class="cal-day ${d===Core.today()?'today':''}"><div class="cal-day-head">週${dayName(d)} <b>${Number(d.slice(8))}</b></div><div class="cal-body" data-cal-day="${d}">${blocks.filter(b=>b.date===d).map(b=>{const top=Math.max(0,(minutes(b.start)-480)*.8),height=Math.max(24,Math.min(b.minutes*.8,768-top));return `<button class="cal-block ${b.done?'done':''}" ${b.kind==='exam'?`data-exam="${h(b.id.slice(5))}"`:`data-edit-block="${h(b.id)}" draggable="true" data-drag-block="${h(b.id)}"`} title="${h(b.title)} ${b.start} ${b.minutes}分鐘" style="--c:${colorFor(b)};top:${top}px;height:${height}px"><small>${h(b.start)}${minutes(b.start)<480?'（早於08:00）':''}</small><strong>${h(b.title)}</strong></button>`}).join('')}</div></div>`}).join('')}</div></div>`}
+function monthCalendar(month){const first=month+'-01',start=Core.monday(first);const blocks=allBlocks();return `<div class="month-grid">${['一','二','三','四','五','六','日'].map(d=>`<div class="month-weekday">週${d}</div>`).join('')}${Array.from({length:42},(_,i)=>{const d=Core.dateAdd(start,i),list=blocks.filter(b=>b.date===d).sort((a,b)=>a.start.localeCompare(b.start));return `<div class="month-cell ${d.slice(0,7)!==month?'other':''} ${d===Core.today()?'today':''}" data-month-day="${d}" tabindex="0" role="button" aria-label="${dayLabel(d)}，${list.length}個行程"><span class="month-num">${Number(d.slice(8))}</span>${list.slice(0,3).map(b=>`<button class="month-event" style="--c:${colorFor(b)}" ${b.kind==='exam'?`data-exam="${h(b.id.slice(5))}"`:`data-edit-block="${h(b.id)}"`}>${h(b.start)} ${h(b.title)}</button>`).join('')}${list.length>3?`<small style="font-size:11px;color:var(--muted)">另 ${list.length-3} 項</small>`:''}</div>`}).join('')}</div>`}
+function bindCalendar(){document.querySelectorAll('[data-cal-day]').forEach(el=>{el.addEventListener('click',e=>{if(e.target.closest('button'))return;const m=Math.min(23*60+45,480+Math.floor((e.clientY-el.getBoundingClientRect().top)/12)*15);openSchedule('',el.dataset.calDay,time(m))});el.addEventListener('dragover',e=>e.preventDefault());el.addEventListener('drop',e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain'),b=state.blocks.find(x=>x.id===id);if(!b)return;if(b.done){toast('請先取消完成，再移動已記錄的時段');return}const m=Math.max(0,Math.min(1440-b.minutes,480+Math.floor((e.clientY-el.getBoundingClientRect().top)/12)*15));const proposed={...b,date:el.dataset.calDay,start:time(m)};const collisions=Core.conflicts(state,proposed,b.id);if(collisions.length){toast('此時段與「'+collisions[0].title+'」重疊');return}Object.assign(b,proposed);save();toast('已調整時段；任務期限保持原設定')})});document.querySelectorAll('[data-drag-block]').forEach(el=>el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',el.dataset.dragBlock)))}
+function openSchedule(taskId='',date=selected,start=state.settings.dayStart,blockId=''){
+const b=state.blocks.find(x=>x.id===blockId),t=taskFor(taskId||b?.taskId)||(!b?pending()[0]:undefined),isEvent=b?.kind==='event'||(!b&&!t);const options=state.tasks.filter(x=>Core.progress(x)<100||x.id===t?.id).map(x=>`<option value="${h(x.id)}" ${x.id===t?.id?'selected':''}>${h(x.title)}</option>`).join('');
+dialog(b?'編輯行事曆時段':'安排一個時段',`<div class="form-grid"><label class="field full">時段類型<select name="kind"><option value="study" ${!isEvent?'selected':''}>讀書時段</option><option value="event" ${isEvent?'selected':''}>個人行程（排程時避開）</option></select></label><label class="field full">關聯任務<select name="taskId"><option value="">不指定任務</option>${options}</select></label><label class="field full">時段名稱<input name="title" maxlength="200" required value="${h(b?.title||t?.title||'')}" placeholder="例如：微積分習題，或系上討論"></label><label class="field">日期<input type="date" name="date" required min="2000-01-01" max="2200-12-31" value="${b?.date||date}"></label><label class="field">開始時間<input type="time" name="start" required value="${b?.start||start}"></label><label class="field">長度（分鐘）<input type="number" name="minutes" min="5" max="720" step="5" value="${b?.minutes||Math.min(state.settings.sessionMinutes,Math.max(5,Math.ceil(Core.remaining(t||{estimate:50,progress:0,steps:[]})/5)*5))}" required></label><div class="field"><span>備註</span><small>相同時段的課程、考試與行程會檢查重疊。完成讀書時段會記錄投入分鐘；章節進度請到任務清單勾選。</small></div></div>${b?`<div class="row" style="margin-top:20px;justify-content:space-between"><button type="button" class="btn danger" data-delete-block="${h(b.id)}">${icon('trash')} 刪除此時段</button>${b.kind==='study'?`<button type="button" class="btn" data-complete-block="${h(b.id)}">${icon('check')} ${b.done?'取消完成':'標記完成'}</button>`:''}</div>`:''}`,(fd)=>{const next={id:b?.id||Core.uid(),taskId:fd.get('kind')==='event'?'':String(fd.get('taskId')),title:String(fd.get('title')).trim(),date:String(fd.get('date')),start:String(fd.get('start')),minutes:Number(fd.get('minutes')),done:b?.done||false,kind:String(fd.get('kind'))};if(minutes(next.start)+next.minutes>1440)throw Error('時段不能跨過午夜，請分成兩個時段。');if(b?.done&&(next.minutes!==b.minutes||next.taskId!==b.taskId||next.date!==b.date||next.kind!==b.kind))throw Error('請先取消完成，再修改已記錄的時段內容。');const collisions=Core.conflicts(state,next,b?.id);if(collisions.length)throw Error('這個時間與「'+collisions[0].title+'」重疊，請調整。');Core.validate({...state,blocks:b?state.blocks.map(x=>x.id===b.id?next:x):[...state.blocks,next]});if(b)Object.assign(b,next);else state.blocks.push(next);save();toast('已儲存行事曆時段')});
+const sel=$('#dialog-body select[name=taskId]');sel?.addEventListener('change',()=>{const task=taskFor(sel.value);if(task)$('#dialog-body input[name=title]').value=task.title});}
+function completeBlock(id){const b=state.blocks.find(x=>x.id===id);if(!b||b.kind!=='study')return;const t=taskFor(b.taskId);let preserved=false;if(b.done){b.done=false;const index=state.logs.findIndex(l=>l.id==='log-'+b.id&&l.taskId===b.taskId);if(index>=0){const log=state.logs[index];if(t)t.spent=Math.max(0,t.spent-log.minutes);state.logs.splice(index,1)}else preserved=true}else{if(state.logs.some(l=>l.id==='log-'+b.id)){toast('已有此時段的專注紀錄，請先確認備份資料。');return}b.done=true;if(t)t.spent+=b.minutes;state.logs.push({id:'log-'+b.id,taskId:b.taskId,date:b.date,minutes:b.minutes})}closeDialog();save();toast(b.done?'已記錄讀書時間；章節進度可在任務清單更新':preserved?'已取消完成；沒有對應紀錄，既有投入時間保持原樣':'已取消完成與對應時間紀錄')}
+function autoPlan(){const s=state.settings;dialog('安排接下來的讀書進度',`<p class="notice" style="margin-bottom:20px">依重要性與期限，把剩餘工時安排進空檔。既有行程和考試會自動避開，已排入的任務時間不會重複安排。</p><div class="form-grid"><label class="field">每日開始<input type="time" name="dayStart" required value="${s.dayStart}"></label><label class="field">每日結束<input type="time" name="dayEnd" required value="${s.dayEnd}"></label><label class="field">每日讀書上限（分鐘）<input type="number" name="dailyMinutes" min="15" max="720" step="5" value="${s.dailyMinutes}" required></label><label class="field">每段最長（分鐘）<input type="number" name="sessionMinutes" min="15" max="180" step="5" value="${s.sessionMinutes}" required></label><label class="field">時段間休息（分鐘）<input type="number" name="breakMinutes" min="0" max="60" step="5" value="${s.breakMinutes}" required></label></div><p class="muted" style="font-size:13px;margin-top:17px">最多規劃未來 60 天。完成專注紀錄後，記得勾選已學會的章節，讓剩餘工時更準確。</p>`,fd=>{const settings={...s,dayStart:fd.get('dayStart'),dayEnd:fd.get('dayEnd'),dailyMinutes:Number(fd.get('dailyMinutes')),sessionMinutes:Number(fd.get('sessionMinutes')),breakMinutes:Number(fd.get('breakMinutes'))};const next=Core.validate({...state,settings});const result=Core.autoPlan(next,new Date());dialog('讀書排程預覽',`<div class="notice">可新增 <b>${result.blocks.length}</b> 個時段，共 <b>${result.minutes}</b> 分鐘。${result.blocks.length?'確認後才會加入行事曆。':'目前沒有可新增的讀書時段。'}</div>${result.unplanned.length?`<div class="notice warn" style="margin-top:14px">有 ${result.unplanned.length} 項任務尚有時間無法安排。可以增加空檔、降低預估工時，或先處理已到期的任務。</div><div class="plan-report">${result.unplanned.map(x=>`<p><strong>${h(x.title)}</strong> · 未排入 ${Math.ceil(x.minutes)} 分鐘<br><span class="muted">${h(x.reason)}</span></p>`).join('')}</div>`:''}<div class="plan-report" style="margin-top:15px">${result.blocks.slice(0,12).map(b=>`<p>${dayLabel(b.date)} ${b.start} · ${h(b.title)} · ${b.minutes} 分鐘</p>`).join('')}${result.blocks.length>12?`<p class="muted">其餘 ${result.blocks.length-12} 個時段可在行事曆查看。</p>`:''}</div>`,()=>{state.settings=settings;state.blocks.push(...result.blocks);selected=result.blocks[0]?.date||Core.today();view='calendar';save();toast(`已加入 ${result.blocks.length} 個讀書時段`)},{submitLabel:'套用排程',wide:true});return false},{submitLabel:'預覽排程'});}
+function settingsView(){const s=state.settings;return `<div class="settings-grid"><section class="panel"><div class="panel-head"><h2>我的讀書節奏</h2>${icon('clock')}</div><form id="settings-form" class="panel-body"><div class="form-grid"><label class="field">每日開始<input type="time" name="dayStart" value="${s.dayStart}" required></label><label class="field">每日結束<input type="time" name="dayEnd" value="${s.dayEnd}" required></label><label class="field">每日上限（分鐘）<input type="number" name="dailyMinutes" min="15" max="720" step="5" value="${s.dailyMinutes}" required></label><label class="field">每段最長（分鐘）<input type="number" name="sessionMinutes" min="15" max="180" step="5" value="${s.sessionMinutes}" required></label><label class="field">休息長度（分鐘）<input type="number" name="breakMinutes" min="0" max="60" step="5" value="${s.breakMinutes}" required></label><label class="field">幾天內算緊急<input type="number" name="urgentDays" min="0" max="30" value="${s.urgentDays}" required></label></div><button class="btn primary" style="margin-top:21px" type="submit">儲存設定</button><p class="muted" style="font-size:13px;margin-top:15px">設定影響下次自動排程；既有時段可在行事曆調整。</p></form></section><div class="stack"><section class="panel"><div class="panel-head"><h2>資料與備份</h2>${icon('shield')}</div><div class="panel-body stack"><p class="muted" style="font-size:14px">資料自動保存於目前瀏覽器。換裝置、換瀏覽器或清除瀏覽資料前，請先匯出 JSON 備份。</p><div class="row" style="flex-wrap:wrap"><button class="btn" data-action="export">${icon('download')} 匯出備份</button><button class="btn" data-action="import">${icon('upload')} 匯入備份</button><button class="btn ghost" data-action="ics">${icon('calendar')} 匯出行事曆</button></div><small class="muted">目前 ${state.courses.length} 門科目、${state.tasks.length} 項任務、${state.blocks.length} 個時段。ICS 為單次匯出，不會雙向同步。</small></div></section><section class="panel"><div class="panel-head"><h2>重新開始</h2></div><div class="panel-body stack"><p class="muted" style="font-size:14px">先匯出備份，再建立自己的手札。清除操作會移除這個瀏覽器中的科目、任務及紀錄。</p><div class="row"><button class="btn danger" data-action="clear-all">清空手札</button>${!state.demo?'<button class="btn ghost" data-action="restore-demo">載入範例</button>':''}</div></div></section><section class="notice"><b>進度怎麼計算？</b><p style="margin-top:6px">有步驟的任務依勾選比例計算，沒有步驟時可手動填寫進度。科目與整體進度按預估工時加權。專注時間獨立記錄，不會自動代表學會章節。</p></section></div></div>`}
+function download(name,text,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportBackup(){download(`學習手札備份-${Core.today()}.json`,JSON.stringify(state,null,2),'application/json');toast('已匯出備份，請妥善保留')}
+function importBackup(){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{const file=input.files[0];if(!file)return;if(file.size>8*1024*1024){toast('備份超過 8 MB，請確認檔案');return}try{const incoming=Core.validate(JSON.parse(await file.text()));askConfirm(`將用這份備份取代目前資料：\n${incoming.courses.length} 門科目、${incoming.tasks.length} 項任務、${incoming.blocks.length} 個時段。\n建議先匯出目前備份。`,()=>{stopTimer(false);Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,incoming);readError='';view='overview';save();toast('備份已匯入')})}catch(e){toast(e.message)}};input.click()}
+function clearData(demo=false){askConfirm(`${demo?'將載入範例資料並取代目前手札。':'將清除目前瀏覽器中的所有科目、任務、排程與專注紀錄。'}\n建議先在設定匯出 JSON 備份。\n確認要繼續嗎？`,()=>{stopTimer(false);Object.assign(state,demo?Core.seed():Core.empty());readError='';view=demo?'overview':'subjects';save();toast(demo?'已載入範例':'已建立空白手札，從第一門科目開始吧')})}
+function focusDialog(){if(timer){toast('已有專注計時進行中，可在右下角控制');return}dialog('留一段時間，專心讀書',`<div class="stack"><label class="field">這次要推進哪個任務？<select name="taskId"><option value="">不指定任務</option>${pending().map(t=>`<option value="${h(t.id)}">${h(t.title)}</option>`).join('')}</select></label><label class="field">專注長度（分鐘）<input name="duration" type="number" min="1" max="180" value="25" required></label><p class="notice">完成時會記錄實際專注時間。章節學會了多少，可以稍後到任務清單勾選。</p></div>`,fd=>{timer={taskId:String(fd.get('taskId')),duration:Number(fd.get('duration'))*60,remaining:Number(fd.get('duration'))*60,end:Date.now()+Number(fd.get('duration'))*60000,running:true};updateTimer();toast('專注計時開始')},{submitLabel:'開始專注'});}
+function updateTimer(){const dock=$('#timer-dock');if(!timer){dock.innerHTML='';return}const left=Math.ceil(timer.running?Math.max(0,(timer.end-Date.now())/1000):timer.remaining);const label=taskFor(timer.taskId)?.title||'專注讀書';if(!dock.querySelector('.timer-widget'))dock.innerHTML=`<div class="timer-widget"><div><small></small><div class="timer-number"></div></div><button class="icon-btn" data-action="timer-pause"></button><button class="btn sm ghost" style="color:inherit;border-color:#8b9e794d" data-action="timer-finish">結束</button></div>`;dock.querySelector('small').textContent=label;dock.querySelector('.timer-number').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;const pause=dock.querySelector('[data-action="timer-pause"]');pause.setAttribute('aria-label',timer.running?'暫停':'繼續');pause.innerHTML=icon(timer.running?'pause':'play');if(left<=0)stopTimer(true)}
+function stopTimer(record){if(!timer)return;const remaining=timer.running?Math.max(0,(timer.end-Date.now())/1000):timer.remaining;const elapsed=timer.duration-remaining;const mins=Math.floor(elapsed/60);if(record&&mins>0){const t=taskFor(timer.taskId);if(t)t.spent+=mins;state.logs.push({id:Core.uid(),taskId:t?.id||'',date:Core.today(),minutes:mins})}timer=null;$('#timer-dock').innerHTML='';if(record){save();toast(mins>0?`已記錄 ${mins} 分鐘專注時間`:'本次不足一分鐘，未新增紀錄')}}
+document.addEventListener('click',e=>{
+const nav=e.target.closest('[data-nav]');if(nav){navigate(nav.dataset.nav);return}const edit=e.target.closest('[data-edit-task]');if(edit){TaskViews.open(edit.dataset.editTask);return}const sched=e.target.closest('[data-schedule-task]');if(sched){openSchedule(sched.dataset.scheduleTask);return}const toggle=e.target.closest('[data-toggle-task]');if(toggle){toggleTask(toggle.dataset.toggleTask);return}const important=e.target.closest('[data-important]');if(important){const t=taskFor(important.dataset.important);if(t){t.important=!t.important;save()}return}const day=e.target.closest('[data-select-day]');if(day){selected=day.dataset.selectDay;render();return}const mode=e.target.closest('[data-cal-mode]');if(mode){calMode=mode.dataset.calMode;render();return}const block=e.target.closest('[data-edit-block]');if(block){openSchedule('','','',block.dataset.editBlock);return}const exam=e.target.closest('[data-exam]');if(exam){const course=state.courses.find(c=>'exam-'+c.id===exam.dataset.exam||c.id===exam.dataset.exam);if(course)SubjectViews.open(course.id);return}const complete=e.target.closest('[data-complete-block]');if(complete){completeBlock(complete.dataset.completeBlock);return}const del=e.target.closest('[data-delete-block]');if(del){const id=del.dataset.deleteBlock,b=state.blocks.find(x=>x.id===id);askConfirm('刪除此時段？'+(b?.done?'已記錄的專注時間仍會保留。':''),()=>{state.blocks=state.blocks.filter(x=>x.id!==id);save();toast('已刪除時段')});return}const monthDay=e.target.closest('[data-month-day]');if(monthDay){selected=monthDay.dataset.monthDay;calMode='week';render();return}
+const action=e.target.closest('[data-action]')?.dataset.action;if(!action)return;
+if(action==='close-dialog')closeDialog();else if(action==='menu')$('.sidebar').classList.toggle('open');else if(action==='new-task')TaskViews.open();else if(action==='new-course')SubjectViews.open();else if(action==='auto-plan')autoPlan();else if(action==='new-block')openSchedule();else if(action==='week-prev'){selected=Core.dateAdd(selected,-7);render()}else if(action==='week-next'){selected=Core.dateAdd(selected,7);render()}else if(action==='today'){selected=Core.today();render()}else if(action==='cal-prev'||action==='cal-next'){const direction=action==='cal-prev'?-1:1;if(calMode==='week')selected=Core.dateAdd(selected,7*direction);else{const d=new Date(selected.slice(0,7)+'-01T12:00:00');d.setMonth(d.getMonth()+direction);selected=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01'}render()}else if(action==='export')exportBackup();else if(action==='import')importBackup();else if(action==='ics'){download('學習手札-'+Core.today()+'.ics',Core.exportICS(state),'text/calendar;charset=utf-8');toast('已匯出行事曆，可匯入 Google／Apple／Outlook 行事曆')}else if(action==='clear-demo'||action==='clear-all')clearData();else if(action==='restore-demo')clearData(true);else if(action==='focus')focusDialog();else if(action==='timer-pause'){if(!timer)return;if(timer.running){timer.remaining=Math.max(0,(timer.end-Date.now())/1000);timer.running=false}else{timer.end=Date.now()+timer.remaining*1000;timer.running=true}updateTimer()}else if(action==='timer-finish')stopTimer(true);
+});
+document.addEventListener('submit',e=>{if(e.target.id==='editor-form'){e.preventDefault();const generation=dialogGeneration;try{const result=submitHandler?.(new FormData(e.target),e.target);if(result!==false&&generation===dialogGeneration)closeDialog()}catch(error){$('#dialog-error').textContent=error.message}}else if(e.target.id==='settings-form'){e.preventDefault();const fd=new FormData(e.target);try{const settings={dayStart:fd.get('dayStart'),dayEnd:fd.get('dayEnd'),dailyMinutes:Number(fd.get('dailyMinutes')),sessionMinutes:Number(fd.get('sessionMinutes')),breakMinutes:Number(fd.get('breakMinutes')),urgentDays:Number(fd.get('urgentDays'))};Core.validate({...state,settings});state.settings=settings;save();toast('已儲存讀書節奏')}catch(error){toast(error.message)}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-month-day]')){selected=e.target.dataset.monthDay;calMode='week';render()}});
+$('#editor').addEventListener('click',e=>{if(e.target===$('#editor')){const r=$('#editor').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog()}});
+document.addEventListener('click',e=>{const action=e.target.closest('[data-action]')?.dataset.action;if(action==='retry-save'){if(readError){toast('請先匯出原存檔，明確重建手札後才能覆寫');return}if(save())toast('已重新儲存成功')}else if(action==='export-original'){try{download('學習手札原存檔-'+Core.today()+'.txt',localStorage.getItem('study-grimoire.v1')||'','text/plain')}catch(error){toast(error.message)}}});
+window.addEventListener('beforeunload',e=>{if(timer||unsavedError){e.preventDefault();e.returnValue=''}});
+setInterval(()=>{if(timer)updateTimer()},1000);
+render();if(Core.lastError)toast(Core.lastError);
+})();
+</script></body></html>

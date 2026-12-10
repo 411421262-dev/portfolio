@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>郭畇呈 作品集</title>
+<meta name="description" content="郭畇呈做的 App、遊戲、學習工具與影像，有些點開就能玩。">
+<meta name="theme-color" content="#fdfcfa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="郭畇呈 作品集">
+<meta property="og:description" content="App、遊戲、學習工具與影像，有些點開就能玩。">
+<meta property="og:image" content="https://411421262-dev.github.io/portfolio/assets/img/scene/share.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap">
+<link rel="preload" as="image" href="assets/img/scene/hero-off.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/img/scene/hero-m-off.webp" media="(max-width: 760px)">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="module" src="assets/js/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#works">跳到作品</a>
+
+<header class="top">
+  <a class="name" href="#home">郭畇呈</a>
+  <nav aria-label="主選單">
+    <a href="#works">作品</a>
+    <a href="#index">索引</a>
+    <a href="#about">關於</a>
+    <a href="https://github.com/411421262-dev" rel="me">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="scene" aria-hidden="true">
+      <picture><source media="(max-width: 760px)" srcset="assets/img/scene/hero-m-off.webp"><img src="assets/img/scene/hero-off.webp" alt="" width="2880" height="1640"></picture>
+      <picture class="light"><source media="(max-width: 760px)" srcset="assets/img/scene/hero-m-on.webp"><img src="assets/img/scene/hero-on.webp" alt="" width="2880" height="1640"></picture>
+    </div>
+    <div class="hero-text">
+      <h1>想用的東西，<br>自己做。</h1>
+      <p>這裡陳列我做的 App、遊戲、學習工具和影像。標著「試用」的，點開就能玩。</p>
+    </div>
+  </section>
+
+  <div id="works">
+    <nav class="jump" aria-label="作品分類"></nav>
+    <div id="walls"></div>
+    <noscript><p class="noscript">作品列表需要開啟 JavaScript。也可以直接到 <a href="https://github.com/411421262-dev">GitHub</a> 看。</p></noscript>
+  </div>
+
+  <section class="index" id="index">
+    <h2>索引</h2>
+    <p class="count"></p>
+    <ol class="list"></ol>
+  </section>
+
+  <section class="about" id="about">
+    <img class="oak" src="assets/img/scene/oak-wall.webp" alt="" width="930" height="1044" loading="lazy">
+    <div class="about-text">
+      <h2>關於</h2>
+      <p>我是郭畇呈。這裡的東西多半是為自己做的：考試要準備、錢要記、遊戲想玩少一點，就做一個來用。</p>
+      <p>我在意介面用起來的感覺。按鈕該在手指碰得到的地方，字要看得清楚，動畫只在有意義的時候出現。</p>
+      <p>程式由我和 Claude Code、Codex 一起完成。要解決什麼、長什麼樣子、什麼時候算做好，由我決定。</p>
+      <p><a class="link" href="https://github.com/411421262-dev">在 GitHub 找到我</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>郭畇呈，2026</span>
+  <a href="#home">回到最上面</a>
+</footer>
+</body>
+</html>

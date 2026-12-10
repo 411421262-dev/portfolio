@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>破曉行動 · OPERATION DAYBREAK</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../vendor/three/three.module.min.js",
+        "three/addons/": "../vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- overlays drawn over the 3D view -->
+  <div id="fx-layer">
+    <div id="nvg" class="hidden"></div>
+    <div id="scope" class="hidden"><div class="scope-ring"></div><div class="scope-cross"></div></div>
+    <div id="vignette"></div>
+    <div id="blood"></div>
+    <div id="suppress"></div>
+    <div id="flash"></div>
+    <div id="fade"></div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="compass"><canvas id="compass-canvas" width="640" height="44"></canvas></div>
+    <div id="objective">
+      <div class="obj-mission" id="obj-mission"></div>
+      <div class="obj-text" id="obj-text"></div>
+      <div class="obj-sub" id="obj-sub"></div>
+    </div>
+    <div id="minimap-wrap"><canvas id="minimap" width="220" height="220"></canvas><div id="minimap-n">北</div></div>
+    <div id="ammo">
+      <div id="weapon-name"></div>
+      <div class="ammo-row"><span id="ammo-mag">30</span><span class="ammo-sep">/</span><span id="ammo-res">210</span></div>
+      <div id="grenades"></div>
+      <div id="secondary-name"></div>
+    </div>
+    <div id="health-bar"><div id="health-fill"></div></div>
+    <div id="crosshair"><i class="ch t"></i><i class="ch b"></i><i class="ch l"></i><i class="ch r"></i><i class="dot"></i></div>
+    <div id="hitmarker"><i></i><i></i><i></i><i></i></div>
+    <div id="dmg-indicators"></div>
+    <div id="grenade-warn" class="hidden"><span>💣</span></div>
+    <div id="markers"></div>
+    <div id="nametags"></div>
+    <div id="prompt" class="hidden"><div class="key">E</div><div id="prompt-text"></div><div id="prompt-bar"><div id="prompt-fill"></div></div></div>
+    <div id="hint" class="hidden"></div>
+    <div id="subtitles"></div>
+    <div id="toasts"></div>
+    <div id="callout" class="hidden"></div>
+    <div id="banner" class="hidden"><div id="banner-title"></div><div id="banner-sub"></div></div>
+    <div id="intro-card" class="hidden"></div>
+    <div id="bigmsg" class="hidden"></div>
+    <div id="timer" class="hidden"></div>
+    <div id="vehicle-hud" class="hidden"><div id="veh-speed">0</div><small>KM/H</small><div id="veh-hp"><div id="veh-hp-fill"></div></div><div class="veh-help">W/S 油門/倒車 · A/D 轉向 · 空白鍵 手煞車 · E 下車</div></div>
+    <div id="fps"></div>
+  </div>
+
+  <!-- title -->
+  <div id="title-screen" class="screen hidden">
+    <div class="title-bg"></div>
+    <div class="title-inner">
+      <div class="logo">
+        <div class="logo-small">聯合特遣隊「渡鴉」</div>
+        <h1>破曉行動</h1>
+        <div class="logo-en">OPERATION DAYBREAK</div>
+      </div>
+      <div class="menu" id="title-menu">
+        <button id="btn-continue" class="hidden">繼續戰役</button>
+        <button id="btn-new">開始新戰役</button>
+        <button id="btn-select">任務選擇（全部解鎖）</button>
+        <button id="btn-settings">設定</button>
+        <button id="btn-controls">操作說明</button>
+      </div>
+      <div id="mission-select" class="hidden"></div>
+      <div class="title-foot">原創故事與角色 · 純本機執行 · 所有地點、組織與人物皆為虛構</div>
+    </div>
+  </div>
+
+  <div id="loading" class="screen">
+    <div class="load-inner">
+      <div class="logo-small">OPERATION DAYBREAK</div>
+      <div class="load-title">破曉行動</div>
+      <div id="load-text">正在建立卡瓦爾半島…</div>
+      <div class="load-bar"><div id="load-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="briefing" class="screen hidden">
+    <div class="brief-inner">
+      <div class="brief-head">
+        <div id="brief-num"></div>
+        <div id="brief-title"></div>
+        <div id="brief-meta"></div>
+      </div>
+      <div class="brief-body">
+        <div id="brief-text"></div>
+        <div class="brief-side">
+          <div class="brief-label">任務目標</div>
+          <ul id="brief-objs"></ul>
+          <div class="brief-label">主武器（點選更換）</div>
+          <div id="brief-primary"></div>
+          <div class="brief-label">裝備</div>
+          <div id="brief-loadout"></div>
+        </div>
+      </div>
+      <div class="brief-actions">
+        <button id="btn-deploy" class="primary">部署（直接前往任務地點）</button>
+        <button id="btn-freeroam">自由行動（自行前往標記點）</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <h2>暫停</h2>
+      <div id="pause-obj"></div>
+      <div class="menu">
+        <button id="btn-resume" class="primary">繼續</button>
+        <button id="btn-checkpoint">從上個檢查點重新開始</button>
+        <button id="btn-p-settings">設定</button>
+        <button id="btn-p-controls">操作說明</button>
+        <button id="btn-quit">儲存並返回標題</button>
+      </div>
+      <div id="pause-stats"></div>
+    </div>
+  </div>
+
+  <div id="settings" class="screen hidden">
+    <div class="panel wide">
+      <h2>設定</h2>
+      <div class="set-grid">
+        <label>滑鼠靈敏度 <input type="range" id="set-sens" min="0.2" max="3" step="0.05"><span id="set-sens-v"></span></label>
+        <label>視野 FOV <input type="range" id="set-fov" min="60" max="100" step="1"><span id="set-fov-v"></span></label>
+        <label>主音量 <input type="range" id="set-vol" min="0" max="1" step="0.05"><span id="set-vol-v"></span></label>
+        <label>難度
+          <select id="set-diff"><option value="0">新兵</option><option value="1">正規</option><option value="2">老兵</option></select>
+        </label>
+        <label>畫質
+          <select id="set-quality"><option value="0">低（無陰影）</option><option value="1">中</option><option value="2">高</option></select>
+        </label>
+        <label>語音對白（瀏覽器語音合成） <input type="checkbox" id="set-voice"></label>
+        <label>Y 軸反轉 <input type="checkbox" id="set-invert"></label>
+        <label>顯示 FPS <input type="checkbox" id="set-fps"></label>
+      </div>
+      <div class="menu row"><button id="btn-settings-close" class="primary">完成</button></div>
+    </div>
+  </div>
+
+  <div id="controls" class="screen hidden">
+    <div class="panel wide">
+      <h2>操作說明</h2>
+      <div class="ctrl-cols">
+        <table>
+          <tr><td>W A S D</td><td>移動</td></tr>
+          <tr><td>滑鼠</td><td>瞄準視角</td></tr>
+          <tr><td>左鍵</td><td>射擊</td></tr>
+          <tr><td>右鍵（按住）</td><td>瞄準（ADS）</td></tr>
+          <tr><td>Shift</td><td>衝刺 / 狙擊鏡閉氣</td></tr>
+          <tr><td>C / 左 Ctrl</td><td>蹲下</td></tr>
+          <tr><td>空白鍵</td><td>跳躍</td></tr>
+          <tr><td>R</td><td>換彈</td></tr>
+        </table>
+        <table>
+          <tr><td>1 / 2 / 滾輪</td><td>切換主/副武器</td></tr>
+          <tr><td>G</td><td>投擲破片手榴彈</td></tr>
+          <tr><td>V</td><td>近戰刀擊</td></tr>
+          <tr><td>E（按住）</td><td>互動 / 拾取武器 / 上下車</td></tr>
+          <tr><td>N</td><td>夜視鏡</td></tr>
+          <tr><td>M</td><td>戰術地圖（左鍵設路標）</td></tr>
+          <tr><td>Tab</td><td>任務目標與戰績</td></tr>
+          <tr><td>Esc</td><td>暫停選單</td></tr>
+        </table>
+      </div>
+      <p class="tip">血量會在脫離戰鬥數秒後自動回復；畫面邊緣變紅時請立刻找掩體。敵人倒下會掉落武器，走過同款武器可自動補充彈藥。</p>
+      <div class="menu row"><button id="btn-controls-close" class="primary">返回</button></div>
+    </div>
+  </div>
+
+  <div id="map-screen" class="screen hidden">
+    <div class="map-wrap">
+      <canvas id="map-canvas" width="900" height="900"></canvas>
+      <div class="map-side">
+        <h2>戰術地圖</h2>
+        <div id="map-legend"></div>
+        <p class="tip">左鍵：設定路標 · 右鍵：清除路標 · M / Esc：關閉</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tabinfo" class="hidden"></div>
+
+  <div id="death-screen" class="screen hidden">
+    <div class="death-inner">
+      <h1>陣亡</h1>
+      <div id="death-quote"></div>
+      <div class="menu row"><button id="btn-respawn" class="primary">從檢查點重新開始</button></div>
+    </div>
+  </div>
+
+  <div id="complete-screen" class="screen hidden">
+    <div class="panel">
+      <div class="complete-tag">任務完成</div>
+      <h2 id="complete-title"></h2>
+      <div id="complete-stats"></div>
+      <div class="menu row"><button id="btn-complete-next" class="primary">繼續</button></div>
+    </div>
+  </div>
+
+  <div id="credits" class="screen hidden">
+    <div id="credits-roll"></div>
+  </div>
+
+  <div id="click-resume" class="screen hidden"><div>點擊畫面以繼續</div></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

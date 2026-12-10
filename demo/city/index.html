@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>城市對話入口</title>
+<style>
+:root{
+  --page:#060a17; --page2:#0d1838; --ink:#e8eefc; --ink2:#9fb0d3;
+  --panel:rgba(255,255,255,.05); --panel-b:rgba(255,255,255,.11);
+  --phone:#0c1224; --chat:#0a1020; --bot:#18213d; --bot-ink:#e8eefc;
+  --card:#121a32; --line:rgba(255,255,255,.08); --muted:#8a98b8;
+  --map:#0f1830; --road:#22305a; --road-ink:#5f73a3; --chip:#16203c;
+  --brand1:#22c1c3; --brand2:#3b6cff; --brand3:#a855f7;
+  --c-what:#ff7a59; --c-dur:#f5a524; --c-rel:#14b8a6; --c-next:#4f8cff;
+  --shadow:0 40px 120px rgba(40,90,255,.35), 0 0 0 1px rgba(255,255,255,.06);
+}
+:root[data-theme="light"]{
+  --page:#e9effa; --page2:#d9e5ff; --ink:#0f1a33; --ink2:#4a5a7a;
+  --panel:rgba(255,255,255,.72); --panel-b:rgba(15,30,80,.10);
+  --phone:#ffffff; --chat:#f3f6fc; --bot:#ffffff; --bot-ink:#0f1a33;
+  --card:#ffffff; --line:rgba(15,30,80,.09); --muted:#6b7a99;
+  --map:#eef3fb; --road:#d4def0; --road-ink:#8091b5; --chip:#ffffff;
+  --shadow:0 40px 100px rgba(40,80,200,.22), 0 0 0 1px rgba(15,30,80,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--page); color:var(--ink);
+  font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",system-ui,sans-serif;
+  overflow-x:hidden;
+}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:520px;height:520px;background:#1d4ed8;left:-120px;top:-140px}
+.bg i:nth-child(2){width:460px;height:460px;background:#0e9fa3;right:-100px;top:20%;animation-delay:-6s}
+.bg i:nth-child(3){width:420px;height:420px;background:#7c3aed;left:30%;bottom:-180px;animation-delay:-12s}
+:root[data-theme="light"] .bg i{opacity:.28}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(circle at 50% 40%,#000 0,transparent 75%)}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+
+.stage{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:20px 16px}
+
+/* ---------- phone ---------- */
+.phone{
+  --scale:1; font-size:calc(15px * var(--scale));
+  width:400px;height:min(840px,calc(100vh - 40px));min-height:600px;
+  background:var(--phone);border-radius:52px;border:11px solid #03050b;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;flex-direction:column;
+  transition:background .3s;
+}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:118px;height:32px;background:#000;border-radius:20px;z-index:30}
+.status{height:46px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:13px;font-weight:700}
+.status .sig{display:flex;gap:6px;align-items:center;font-size:12px}
+.batt{width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;padding:1px;position:relative}
+.batt::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:currentColor;border-radius:1px}
+.batt i{display:block;height:100%;width:78%;background:currentColor;border-radius:2px}
+
+.head{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 10px;border-bottom:1px solid var(--line)}
+.back{font-size:22px;color:var(--brand2);width:18px}
+.avatar{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;color:#fff;font-size:17px;
+  background:conic-gradient(from 200deg,var(--brand1),var(--brand2),var(--brand3),var(--brand1));position:relative}
+.avatar::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid var(--phone)}
+.who{flex:1;min-width:0}
+.who b{display:flex;align-items:center;gap:4px;font-size:16px}
+.who b .vf{width:15px;height:15px;border-radius:50%;background:var(--brand2);color:#fff;font-size:10px;display:grid;place-items:center}
+.who small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--brand2);font-size:15px;font-weight:800;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.hbtn:hover{background:var(--line)}
+.hbtn.on{background:var(--brand2);color:#fff}
+
+.chat{flex:1;overflow-y:auto;padding:14px 12px 8px;background:var(--chat);scroll-behavior:smooth}
+.chat::-webkit-scrollbar{width:0}
+.divider{text-align:center;color:var(--muted);font-size:.75em;margin:6px 0 14px}
+.row{display:flex;gap:8px;margin:6px 0;align-items:flex-end;animation:pop .35s cubic-bezier(.2,.8,.3,1.2) both}
+.row.me{justify-content:flex-end}
+.row .mini{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:12px;
+  background:conic-gradient(from 200deg,var(--brand1),var(--brand2),var(--brand3),var(--brand1))}
+.row .mini.ghost{visibility:hidden}
+.col{display:flex;flex-direction:column;max-width:84%;min-width:0}
+.row.me .col{align-items:flex-end}
+.bubble{padding:.62em .9em;border-radius:1.25em;line-height:1.55;font-size:1em;word-break:break-word}
+.bot .bubble{background:var(--bot);color:var(--bot-ink);border-bottom-left-radius:.4em;box-shadow:0 1px 0 var(--line)}
+.me .bubble{background:linear-gradient(135deg,var(--brand2),var(--brand3));color:#fff;border-bottom-right-radius:.4em}
+.meta{font-size:.68em;color:var(--muted);margin:3px 6px 0}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+
+.typing{display:flex;gap:4px;padding:.85em 1em}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bounce 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+
+/* ---------- answer card ---------- */
+.card{background:var(--card);border-radius:1.2em;overflow:hidden;border:1px solid var(--line);width:100%;
+  box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.card-head{display:flex;align-items:center;gap:.5em;padding:.75em .9em .6em}
+.tag{font-size:.7em;font-weight:800;padding:.2em .6em;border-radius:99px;color:#fff;white-space:nowrap}
+.card-head b{flex:1;font-size:.98em;line-height:1.35}
+.spk{border:0;background:var(--line);color:var(--ink);width:2em;height:2em;border-radius:50%;cursor:pointer;flex:none;font-size:.85em}
+.sec{--sc:var(--c-what);margin:0 .6em .5em;padding:.6em .75em;border-radius:.8em;border-left:3px solid var(--sc);
+  background:color-mix(in srgb,var(--sc) 11%,transparent);animation:pop .4s both}
+.sec-h{display:flex;align-items:center;gap:.4em;font-size:.74em;font-weight:900;letter-spacing:.06em;color:var(--sc);margin-bottom:.25em}
+.sec p{margin:0;font-size:.92em;line-height:1.6}
+.sec p b{color:var(--sc);font-weight:800}
+.sec.dur{--sc:var(--c-dur)} .sec.rel{--sc:var(--c-rel)} .sec.next{--sc:var(--c-next)}
+.bar{height:8px;border-radius:9px;background:var(--line);margin:.6em 0 .3em;overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:linear-gradient(90deg,var(--c-dur),#ff7a59);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar-l{display:flex;justify-content:space-between;font-size:.7em;color:var(--muted)}
+.bar-l em{font-style:normal;color:var(--c-dur);font-weight:800}
+.meter{display:flex;gap:3px;margin:.6em 0 .3em}
+.meter i{flex:1;height:10px;border-radius:3px;background:var(--line)}
+.meter i.f{background:var(--c-dur)}
+.map{margin:.55em 0 .2em;border-radius:.7em;overflow:hidden;display:block;width:100%;height:auto;background:var(--map)}
+.map .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.acts{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.5em}
+.act{border:1px solid color-mix(in srgb,var(--c-next) 45%,transparent);background:var(--card);color:var(--ink);
+  font:inherit;font-size:.8em;font-weight:700;padding:.45em .75em;border-radius:99px;cursor:pointer;transition:.15s}
+.act:hover{background:var(--c-next);color:#fff;transform:translateY(-1px)}
+.src{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .7em;padding:.55em .9em .75em;font-size:.7em;color:var(--muted);border-top:1px dashed var(--line);margin-top:.2em}
+.src .ok{color:#22c55e;font-weight:800}
+.src button{margin-left:auto;border:0;background:none;color:var(--brand2);font:inherit;font-weight:800;cursor:pointer;padding:0}
+.raw{margin:0 .9em .8em;padding:.7em;border-radius:.6em;background:#050914;color:#7dd3fc;font:11px/1.5 Consolas,"Courier New",monospace;
+  white-space:pre-wrap;word-break:break-all;max-height:180px;overflow:auto}
+.card.warn .card-head b{color:#f59e0b}
+.card .plain{padding:0 .9em .6em;font-size:.92em;line-height:1.6;margin:0}
+.digest{list-style:none;margin:0;padding:0 .6em .6em}
+.digest li{display:flex;align-items:center;gap:.6em;padding:.6em .5em;border-radius:.7em;cursor:pointer}
+.digest li:hover{background:var(--line)}
+.digest .ic{width:2.1em;height:2.1em;border-radius:.6em;display:grid;place-items:center;flex:none}
+.digest li div{flex:1;min-width:0;font-size:.88em;line-height:1.35}
+.digest li small{display:block;color:var(--muted);font-size:.85em}
+.grid-d{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;padding:0 .8em .8em}
+.grid-d .act{padding:.5em .2em}
+.pushmsg{border:1px solid color-mix(in srgb,var(--c-what) 50%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c-what) 16%,var(--card)),var(--card))}
+.pushmsg .kick{font-size:.68em;font-weight:900;letter-spacing:.08em;color:var(--c-what);padding:.8em .9em 0}
+
+/* ---------- chips & composer ---------- */
+.chips{flex:none;display:flex;gap:.45em;overflow-x:auto;padding:.55em .7em;background:var(--chat);border-top:1px solid var(--line)}
+.chips::-webkit-scrollbar{height:0}
+.chip{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:.8em;font-weight:700;
+  padding:.45em .85em;border-radius:99px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--brand2);color:var(--brand2)}
+.composer{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px 22px;background:var(--phone)}
+.composer .round{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--brand2);font-size:18px;cursor:pointer;flex:none}
+.composer input{flex:1;min-width:0;border:0;outline:0;background:var(--chat);color:var(--ink);border-radius:99px;padding:.7em 1em;font:inherit;font-size:.95em}
+.composer input:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--brand2) 50%,transparent)}
+.send{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;flex:none;color:#fff;font-size:16px;
+  background:linear-gradient(135deg,var(--brand1),var(--brand2))}
+
+/* ---------- push banner, toast, sheet ---------- */
+.push{position:absolute;left:10px;right:10px;top:-140px;z-index:40;padding:12px 14px;border-radius:22px;cursor:pointer;
+  background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 18px 50px rgba(0,0,0,.35);border:1px solid var(--line);font-size:13px;line-height:1.45;transition:top .55s cubic-bezier(.2,.9,.3,1.15)}
+.push.show{top:52px}
+.push-app{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);margin-bottom:4px;font-weight:700}
+.push-app .ico{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:900;
+  background:linear-gradient(135deg,var(--brand1),var(--brand2))}
+.push-app span:last-child{margin-left:auto;font-weight:500}
+.toast{position:absolute;left:50%;bottom:130px;transform:translate(-50%,20px);opacity:0;z-index:50;pointer-events:none;
+  background:rgba(10,14,28,.92);color:#fff;padding:.65em 1.1em;border-radius:14px;font-size:13px;font-weight:700;max-width:86%;text-align:center;
+  transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;pointer-events:none;transition:.3s}
+.sheet-bg.show{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:61;background:var(--card);border-radius:26px 26px 0 0;padding:10px 18px 26px;
+  max-height:82%;overflow-y:auto;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.3,1)}
+.sheet.show{transform:none}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:.4em 0 .5em;font-size:1.05em}
+.sheet h4{margin:1.2em 0 .5em;font-size:.85em;color:var(--muted)}
+.loc{display:flex;align-items:center;gap:.7em;padding:.55em 0;border-bottom:1px solid var(--line);font-size:.9em}
+.loc .pin{width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c-rel) 18%,transparent)}
+.loc small{display:block;color:var(--muted)}
+.form{display:flex;gap:.4em;margin-top:.6em}
+.form input,.form select{flex:1;min-width:0;border:1px solid var(--line);background:var(--chat);color:var(--ink);border-radius:10px;padding:.55em .6em;font:inherit;font-size:.85em}
+.btn{border:0;border-radius:10px;padding:.55em .9em;font:inherit;font-size:.85em;font-weight:800;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,var(--brand1),var(--brand2))}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.topics{display:flex;flex-wrap:wrap;gap:.4em}
+.topics label{font-size:.8em;padding:.4em .75em;border-radius:99px;border:1px solid var(--line);cursor:pointer;user-select:none}
+.topics input{display:none}
+.topics label:has(input:checked){background:var(--brand2);color:#fff;border-color:transparent}
+.consent{display:flex;gap:.5em;align-items:flex-start;font-size:.82em;line-height:1.5;margin:.5em 0;color:var(--ink2)}
+
+/* ---------- side panel ---------- */
+.side{width:430px;max-width:100%}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--brand1);text-transform:uppercase}
+.side h1{font-size:54px;line-height:1.05;margin:.2em 0 .15em;letter-spacing:-.01em;
+  background:linear-gradient(120deg,var(--ink) 20%,var(--brand1) 55%,var(--brand3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--ink2);margin:0 0 22px;line-height:1.5}
+.lead b{color:var(--ink)}
+.steps{list-style:none;padding:0;margin:0 0 22px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:2px 12px;padding:11px 14px;margin-bottom:8px;border-radius:16px;
+  background:var(--panel);border:1px solid var(--panel-b);transition:.35s;backdrop-filter:blur(8px);cursor:pointer;outline:none}
+.steps li:hover,.steps li:focus-visible{border-color:var(--brand1);transform:translateX(4px)}
+.steps li::before{content:counter(s);grid-row:span 2;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;
+  background:var(--panel-b);color:var(--ink2);transition:.35s}
+.steps b{font-size:15.5px}
+.steps span{font-size:13px;color:var(--ink2);line-height:1.5}
+.steps li.active{border-color:transparent;transform:translateX(8px);
+  background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,var(--brand1),var(--brand2),var(--brand3)) border-box;
+  border:1.5px solid transparent;box-shadow:0 10px 40px rgba(59,108,255,.25)}
+.steps li.active::before{background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.cta .btn{font-size:15px;padding:12px 20px;border-radius:14px;box-shadow:0 10px 30px rgba(59,108,255,.35)}
+.ghostbtn{border:1px solid var(--panel-b);background:var(--panel);color:var(--ink);font:inherit;font-weight:800;font-size:15px;padding:12px 18px;border-radius:14px;cursor:pointer}
+.foot{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.7}
+.foot code{background:var(--panel);padding:1px 6px;border-radius:5px;color:var(--ink2)}
+
+@media (max-width:980px){
+  .stage{flex-direction:column;gap:28px;padding-top:24px}
+  .side{order:2;width:400px}
+  .side h1{font-size:40px}
+}
+@media (max-width:520px){
+  .stage{padding:0 0 28px}
+  .phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;min-height:0}
+  .island{display:none}
+  .side{width:100%;padding:0 16px}
+  .steps li.active{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<main class="stage">
+  <section class="phone" id="phone" aria-label="城市對話入口原型">
+    <div class="island"></div>
+    <div class="status"><span id="clock">10:20</span><span class="sig">5G <span>▂▄▆█</span><span class="batt"><i></i></span></span></div>
+
+    <div class="push" id="push" role="button" tabindex="0"></div>
+
+    <header class="head">
+      <span class="back">‹</span>
+      <div class="avatar">北</div>
+      <div class="who">
+        <b>臺北小管家 <span class="vf">✓</span></b>
+        <small>● 線上 · 只挑跟你有關的市政資訊 · 每 10 分鐘更新</small>
+      </div>
+      <button class="hbtn" id="fontBtn" title="字級（大字模式）">Aa</button>
+      <button class="hbtn" id="themeBtn" title="深淺色">◐</button>
+      <button class="hbtn" id="setBtn" title="常用地點與家人協助">⚙</button>
+    </header>
+
+    <div class="chat" id="chat" aria-live="polite"></div>
+
+    <div class="chips" id="chips"></div>
+    <form class="composer" id="composer" autocomplete="off">
+      <button type="button" class="round" id="plusBtn" title="常用地點">＋</button>
+      <input id="input" placeholder="問問臺北小管家…例如：我家附近有施工嗎？" aria-label="輸入訊息">
+      <button type="button" class="round" id="micBtn" title="語音輸入">🎙</button>
+      <button class="send" title="送出">➤</button>
+    </form>
+
+    <div class="toast" id="toast"></div>
+    <div class="sheet-bg" id="sheetBg"></div>
+    <div class="sheet" id="sheet"></div>
+  </section>
+
+  <aside class="side">
+    <div class="kicker">2026 臺北秋季程式設計節 · 城市通微服務大黑客松</div>
+    <h1>城市對話入口</h1>
+    <p class="lead">把繁文縟節從「找得到」，<br>走到<b>「看得懂、用得上」</b>。</p>
+    <ol class="steps" id="steps">
+      <li data-step="1"><b>主動送到你面前</b><span>設定常用地點，系統從官方開放資料篩出真正跟你有關的事件</span></li>
+      <li data-step="2"><b>四段式白話回答</b><span>發生什麼事／影響多久／跟我有什麼關係／下一步，附來源與更新時間</span></li>
+      <li data-step="3"><b>自然語言追問</b><span>記得上下文，只回答你想知道的那一段</span></li>
+      <li data-step="4"><b>把複雜度留在系統裡</b><span>大字、語音朗讀、家人協助設定（經本人同意）</span></li>
+      <li data-step="5"><b>每個錯誤都有下一步</b><span>沒把握就不亂答：改輸入地址、選行政區、撥 1999、轉專人</span></li>
+    </ol>
+    <div class="cta">
+      <button class="btn" id="demoBtn">▶ 自動 Demo</button>
+      <button class="ghostbtn" id="resetBtn">↺ 重新開始</button>
+    </div>
+    <div class="foot">
+      拉尼亞凱亞超星系團 · 概念原型<br>
+      純前端單一檔案、本地規則引擎、<b>全部為模擬資料</b>，不連接雲端 AI、不使用商用套件，離線也能跑。<br>
+      逐步展示：點上方任一步驟，或用簡報筆／<code>→</code> <code>PageDown</code> 下一步、<code>←</code> <code>PageUp</code> 上一步、<code>1</code>–<code>5</code> 直接跳<br>
+      <code>D</code> 自動 Demo · <code>R</code> 重新開始 · <code>F</code> 全螢幕
+    </div>
+  </aside>
+</main>
+
+<script>
+"use strict";
+/* ================= 模擬時鐘 =================
+   Demo 固定在工作坊當天 2026/10/25（日）10:20，之後隨真實時間前進 */
+const DEMO_START = new Date(2026, 9, 25, 10, 20, 0).getTime();
+const LOADED = Date.now();
+const now = () => new Date(DEMO_START + (Date.now() - LOADED));
+const D = (m, d, h = 0, mi = 0) => new Date(2026, m - 1, d, h, mi);
+const pad = n => String(n).padStart(2, "0");
+const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const md = d => `${d.getMonth() + 1}/${d.getDate()}`;
+const ymdhm = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${hm(d)}`;
+const strip = h => h.replace(/<[^>]+>/g, "");
+const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ================= 使用者狀態 ================= */
+const DISTRICTS = {
+  "信義區": [25.0330, 121.5654], "大安區": [25.0264, 121.5436], "中山區": [25.0640, 121.5330],
+  "中正區": [25.0324, 121.5198], "松山區": [25.0500, 121.5578], "萬華區": [25.0340, 121.4970],
+  "內湖區": [25.0830, 121.5880], "士林區": [25.0930, 121.5250], "北投區": [25.1320, 121.5010],
+  "文山區": [24.9890, 121.5700], "南港區": [25.0550, 121.6070], "大同區": [25.0630, 121.5130]
+};
+const state = {
+  locations: [
+    { name: "家", icon: "🏠", addr: "信義區松仁路", district: "信義區", lat: 25.0335, lng: 121.5680 },
+    { name: "公司", icon: "💼", addr: "中山區南京東路三段", district: "中山區", lat: 25.0520, lng: 121.5440 },
+    { name: "爸媽家", icon: "👵", addr: "萬華區西園路一段", district: "萬華區", lat: 25.0345, lng: 121.4990, byFamily: true }
+  ],
+  last: null, awaitAddress: false, scale: 0, family: false
+};
+
+/* ================= 模擬開放資料 =================
+   欄位仿臺北市開放資料格式，全部為虛構示意 */
+const EVENTS = [
+  {
+    id: "c1", tag: "施工", color: "#ff7a59", icon: "🚧", district: "信義區", lat: 25.0355, lng: 121.5688,
+    title: "松仁路夜間管線汰換施工",
+    what: "臺北自來水事業處正在<b>松仁路與松壽路口</b>汰換老舊水管，施工期間<b>封閉外側 1 車道</b>，人行道維持通行。",
+    start: D(10, 20, 22), end: D(10, 31, 6),
+    dur: "<b>10/20 – 10/31</b>，每天 <b>22:00 – 隔日 06:00</b> 夜間施工；白天恢復全線通行。",
+    rel: (l, d) => `施工點距離您的「${l.name}」約 <b>${d} 公尺</b>（步行約 ${walk(d)} 分鐘）。<b>白天通勤不受影響</b>；若您 22:00 後開車返家，會經過封閉車道，可能多等 3–5 分鐘。`,
+    route: "🧭 夜間開車返家建議：<b>信義路五段 → 松智路 → 松壽路</b>，避開松仁路施工段，只多約 <b>2 分鐘</b>。走路的話人行道照常開放，不用繞 👍",
+    next: [
+      { i: "🧭", t: "晚上怎麼繞路？", ask: "那晚上回家要怎麼繞路？" },
+      { i: "⏰", t: "完工時提醒我", toast: "已設定：10/31 完工時主動通知您 ✅" },
+      { i: "📞", t: "噪音陳情 1999", call: 1 },
+      { i: "🙋", t: "洽專人", human: 1 }
+    ],
+    source: "臺北市今日施工資訊（道路挖掘管理中心）", upd: 8,
+    raw: { AC_NO: "1150012873", APP_NAME: "臺北自來水事業處", C_NAME: "信義區", ADDR: "松仁路與松壽路口", NPURP: "汰換老舊管線",
+      WTYP: "路面挖掘", CB_DA: "2026-10-20", CE_DA: "2026-10-31", CO_TI: "22:00-06:00", TC_MA: "外側車道封閉", IS_AFFECT_TRAFFIC: "Y",
+      X: 121.5688, Y: 25.0355, _note: "模擬資料" }
+  },
+  {
+    id: "w1", tag: "停水", color: "#38bdf8", icon: "💧", district: "萬華區", lat: 25.0360, lng: 121.4985,
+    title: "萬華區西園路一帶計畫性停水",
+    what: "因<b>配水管線改接工程</b>，萬華區西園路一段、和平西路三段部分門牌將<b>全面停水</b>，高樓層可能提早無水。",
+    start: D(10, 26, 9), end: D(10, 26, 17),
+    dur: "<b>明天 10/26（一）09:00 – 17:00</b>，共 8 小時；復水後可能短暫水濁，放流 3 分鐘即可。",
+    rel: (l, d) => `您的「${l.name}」（${l.district}）在停水範圍內，距工程點約 <b>${d} 公尺</b>。您自己的「家」<b>不受影響</b>，建議今晚先提醒家人儲水。`,
+    route: "💡 停水準備：今晚先儲水（每人約 10 公升）、關閉熱水器；最近的臨時供水站在<b>西園國小側門</b>，距爸媽家約 220 公尺。",
+    next: [
+      { i: "💬", t: "提醒爸媽儲水", toast: "已用 LINE 傳送儲水提醒給「爸媽」（模擬）💬" },
+      { i: "🚰", t: "臨時供水站", toast: "最近供水站：西園國小側門（距爸媽家 220 公尺）" },
+      { i: "⏰", t: "停水前一晚提醒", toast: "已設定：10/25 20:00 提醒您與家人儲水 ✅" },
+      { i: "🙋", t: "洽專人", human: 1 }
+    ],
+    source: "臺北自來水事業處 停水公告", upd: 25,
+    raw: { NOTICE_ID: "W-2026-1026-033", AREA: "萬華區", RANGE: "西園路一段1-200號、和平西路三段部分門牌", TYPE: "停水",
+      REASON: "配水管線改接", START: "2026-10-26 09:00", END: "2026-10-26 17:00", _note: "模擬資料" }
+  },
+  {
+    id: "g1", tag: "垃圾車", color: "#22c55e", icon: "🚛", district: "信義區", lat: 25.0322, lng: 121.5682,
+    title: "今天週日，垃圾車停收",
+    what: "今天是<b>週日</b>，臺北市垃圾車<b>週日、週三停收</b>，今天不會有垃圾車經過喔。",
+    dur: "下一班：<b>明天 10/26（一）19:40</b>，停靠約 <b>8 分鐘</b>（19:40 – 19:48）。",
+    rel: (l, d) => `離您的「${l.name}」最近的停靠點是<b>松仁路 100 號口</b>，約 <b>${d} 公尺</b>。週一有收一般垃圾＋資源回收（紙類、塑膠、鐵鋁罐）。`,
+    route: "趕不上 19:40 也沒關係，附近還有：<b>松仁路 58 巷口 19:46</b>、<b>松壽路 9 號 19:52</b>。",
+    next: [
+      { i: "⏰", t: "明天 19:30 提醒我", toast: "已設定：10/26 19:30 提醒倒垃圾 🚛" },
+      { i: "♻️", t: "回收怎麼分？", toast: "週一回收：紙類、塑膠、鐵鋁罐、玻璃 ♻️" },
+      { i: "🗺", t: "其他停靠點", ask: "還有其他停靠點嗎？" },
+      { i: "🙋", t: "洽專人", human: 1 }
+    ],
+    source: "臺北市垃圾車即時動態（環境保護局）", upd: 2,
+    raw: { LINEID: "110079", CAR_NO: "KEB-1234", VILLAGE: "西村里", POINT: "松仁路100號口", ARRIVE: "19:40", LEAVE: "19:48",
+      OFF_DAY: "週三、週日", RECYCLE: "一、二、四、五、六", _note: "模擬資料" }
+  },
+  {
+    id: "y1", tag: "YouBike", color: "#eab308", icon: "🚲", district: "信義區", lat: 25.0362, lng: 121.5672,
+    title: "YouBike 松仁松壽路口站",
+    what: "目前 <b>可借 3 輛</b>、<b>可還 12 位</b>。週末上午車輛流動快，數量變化較大。",
+    meter: { v: 3, max: 15, label: "可借 3 / 總車位 15" },
+    dur: "依過去 4 週同時段推估，<b>約 15 分鐘內</b>可借車數可能降到 0–2 輛。",
+    rel: (l, d) => `站點距離您的「${l.name}」約 <b>${d} 公尺</b>（步行 ${walk(d)} 分鐘）。想騎車建議現在出門；備案：<b>捷運象山站 2 號出口</b>（可借 9 輛）。`,
+    route: "最近備案站：<b>捷運象山站 2 號出口</b>，可借 9 輛，步行約 8 分鐘。",
+    next: [
+      { i: "🧭", t: "帶我去備案站", toast: "已開啟導航：捷運象山站 2 號出口（模擬）" },
+      { i: "🔔", t: "車 ≥ 5 輛通知我", toast: "已設定：可借車數 ≥ 5 時通知您 🚲" },
+      { i: "🙋", t: "洽專人", human: 1 }
+    ],
+    source: "YouBike 2.0 臺北市公共自行車即時資訊", upd: 1,
+    raw: { sno: "500101188", sna: "YouBike2.0_松仁松壽路口", tot: 15, sbi: 3, bemp: 12, act: "1", mday: "2026-10-25 10:19:00", _note: "模擬資料" }
+  },
+  {
+    id: "t1", tag: "交通管制", color: "#a855f7", icon: "🏃", district: "中山區", lat: 25.0518, lng: 121.5455,
+    title: "南京東路三段 路跑交通管制",
+    what: "臺北秋季城市路跑（模擬活動）通過，<b>南京東路三段（建國北路–龍江路）雙向封閉</b>，6 條公車路線改道。",
+    start: D(10, 25, 14), end: D(10, 25, 17, 30),
+    dur: "<b>今天 14:00 – 17:30</b>，選手通過後分段提前開放。",
+    rel: (l, d) => `管制路段距離您的「${l.name}」約 <b>${d} 公尺</b>。今天週日您通常不必上班；若下午要過去，<b>開車會被擋住</b>，建議改搭捷運。`,
+    route: "🚇 最省事：搭捷運到<b>松江南京站 7 號出口</b>，步行 4 分鐘到公司，完全避開管制區。",
+    next: [
+      { i: "🚇", t: "改搭捷運", ask: "那我要怎麼過去？" },
+      { i: "🚌", t: "改道公車", toast: "改道路線：12、63、248、262、279、306（模擬）" },
+      { i: "⏰", t: "解除管制通知我", toast: "已設定：解除管制時通知您 ✅" },
+      { i: "🙋", t: "洽專人", human: 1 }
+    ],
+    source: "臺北市交通管制公告（交通局）", upd: 15,
+    raw: { CASE_ID: "TC-20261025-07", EVENT: "臺北秋季城市路跑", ROAD: "南京東路三段", SECTION: "建國北路-龍江路", DIRECTION: "雙向",
+      START: "2026-10-25 14:00", END: "2026-10-25 17:30", BUS_REROUTE: [12, 63, 248, 262, 279, 306], _note: "模擬資料" }
+  },
+  {
+    id: "ty1", tag: "停班停課", color: "#64748b", icon: "🌀", district: null, lat: null, lng: null,
+    title: "停班停課：目前沒有",
+    what: "目前<b>沒有颱風警報</b>，臺北市<b>明天照常上班上課</b>。氣象資料顯示未來一週無颱風威脅。",
+    dur: "若有颱風，臺北市原則上會在<b>前一天 20:00 前</b>公布停班停課決定。",
+    rel: () => `您設定的 ${state.locations.length} 個常用地點都在臺北市，<b>明天都照常上班上課</b>，不需要做任何準備 ☀️`,
+    route: "目前沒有需要做的事 😊 一有颱風消息，我會第一時間主動告訴您。",
+    next: [
+      { i: "🔔", t: "有公告立即通知我", toast: "已訂閱：停班停課公告即時推播 🔔" },
+      { i: "🙋", t: "洽專人", human: 1 }
+    ],
+    source: "行政院人事行政總處 停班停課公告 · 中央氣象署", upd: 30,
+    raw: { CITY: "臺北市", WORK: "照常上班", SCHOOL: "照常上課", TYPHOON_WARNING: "無", PUBLISH: "2026-10-25 09:50", _note: "模擬資料" }
+  }
+];
+const EV = Object.fromEntries(EVENTS.map(e => [e.id, e]));
+
+/* ================= 本地規則引擎（取代雲端 AI） ================= */
+const INTENTS = [
+  { id: "c1", kw: ["施工", "挖", "封路", "修路", "道路", "工程", "管線", "吵"] },
+  { id: "w1", kw: ["停水", "水壓", "自來水", "沒水", "儲水"] },
+  { id: "g1", kw: ["垃圾", "回收", "倒垃圾"] },
+  { id: "y1", kw: ["youbike", "ubike", "微笑單車", "腳踏車", "單車", "借車", "還車"] },
+  { id: "t1", kw: ["管制", "封街", "路跑", "馬拉松", "交通", "塞車", "公車改道"] },
+  { id: "ty1", kw: ["颱風", "停班", "停課", "放假", "颱風假"] },
+  { id: "geo", kw: ["現在這裡", "我這裡", "目前位置", "我在哪", "這附近"] },
+  { id: "human", kw: ["真人", "專人", "客服", "1999", "人工"] }
+];
+const FOLLOW = [
+  { part: "route", re: /繞|改道|怎麼走|怎麼過去|替代|路線|停靠點|備案|準備|怎麼辦|然後呢/ },
+  { part: "dur", re: /多久|結束|到幾點|什麼時候|何時|幾天|完工/ },
+  { part: "rel", re: /跟我|影響我|有關係|會不會影響|我家|離我/ },
+  { part: "src", re: /來源|哪裡來|可信|資料|真的嗎|正確/ }
+];
+const CASE_RE = /申請|進度|案件|補助|津貼|繳費|罰單|帳單/;
+
+function route(text) {
+  const t = text.toLowerCase();
+  if (state.awaitAddress) return { type: "address" };
+  if (/^(你好|妳好|嗨|hi|hello|哈囉|早安|午安)/.test(t)) return { type: "greet" };
+  let best = null;
+  for (const it of INTENTS) {
+    const s = it.kw.filter(k => t.includes(k)).length;
+    if (s && (!best || s > best.s)) best = { id: it.id, s };
+  }
+  if (best && !(state.last && FOLLOW.some(f => f.re.test(t)) && best.s < 2 && !/嗎|有沒有/.test(t) && best.id === state.last.id)) {
+    if (best.id === "geo") return { type: "geo" };
+    if (best.id === "human") return { type: "human" };
+    return { type: "event", id: best.id };
+  }
+  if (state.last) for (const f of FOLLOW) if (f.re.test(t)) return { type: "follow", part: f.part };
+  if (best) return { type: "event", id: best.id };
+  if (CASE_RE.test(t)) return { type: "case" };
+  return { type: "unknown" };
+}
+
+/* ================= 距離與相關性 ================= */
+function dist(a, b) {
+  const R = 6371000, r = x => x * Math.PI / 180;
+  const dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(h)) / 10) * 10;
+}
+const walk = d => Math.max(1, Math.round(d / 75));
+function nearest(ev, from) {
+  if (ev.lat == null) return { loc: state.locations[0], d: null };
+  const list = from ? [from] : state.locations;
+  return list.map(l => ({ loc: l, d: dist(l, ev) })).sort((a, b) => a.d - b.d)[0];
+}
+
+/* ================= DOM ================= */
+const $ = s => document.querySelector(s);
+const chat = $("#chat"), input = $("#input");
+function h(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function scrollDown() { requestAnimationFrame(() => chat.scrollTop = chat.scrollHeight); }
+
+let lastBotRow = null;
+function addRow(who, content, meta) {
+  const row = h("div", "row " + who);
+  if (who === "bot") {
+    const av = h("div", "mini", "北");
+    if (lastBotRow && chat.lastElementChild === lastBotRow) lastBotRow.querySelector(".mini").classList.add("ghost");
+    row.append(av);
+  }
+  const col = h("div", "col");
+  if (typeof content === "string") col.append(h("div", "bubble", content)); else col.append(content);
+  if (meta !== false) col.append(h("div", "meta", meta || hm(now())));
+  row.append(col);
+  chat.append(row);
+  if (who === "bot") lastBotRow = row;
+  scrollDown();
+  return row;
+}
+const botSay = (html, meta) => addRow("bot", html, meta);
+function userSay(text) {
+  document.querySelectorAll(".row.me .meta").forEach(m => m.textContent = m.textContent.replace(" · 已讀", ""));
+  return addRow("me", esc(text));
+}
+function typing() { const r = addRow("bot", h("div", "bubble typing", "<i></i><i></i><i></i>"), false); return r; }
+
+let alive = 0; // 用來中斷進行中的回覆 / demo
+const sleep = (ms, token) => new Promise((res, rej) => setTimeout(() => (token != null && token !== alive) ? rej("cancel") : res(), ms));
+
+/* ================= 回答卡片 ================= */
+function relTime(min) { return min <= 1 ? "1 分鐘前更新" : `${min} 分鐘前更新`; }
+function srcFooter(ev) {
+  const upd = new Date(now().getTime() - ev.upd * 60000);
+  const f = h("div", "src",
+    `<span>📄 來源：<b>${ev.source}</b></span><span>🕒 <span class="ok">${relTime(ev.upd)}</span> · ${ymdhm(upd)}</span><button type="button">查看原始資料 ›</button>`);
+  const pre = h("pre", "raw"); pre.hidden = true; pre.textContent = JSON.stringify(ev.raw, null, 2);
+  f.querySelector("button").onclick = e => { pre.hidden = !pre.hidden; e.target.textContent = pre.hidden ? "查看原始資料 ›" : "收合原始資料 ⌃"; scrollDown(); };
+  return [f, pre];
+}
+function durBlock(ev) {
+  if (ev.meter) {
+    let cells = ""; for (let i = 0; i < ev.meter.max; i++) cells += `<i class="${i < ev.meter.v ? "f" : ""}"></i>`;
+    return `<div class="meter">${cells}</div><div class="bar-l"><span>${ev.meter.label}</span><em>即時</em></div>`;
+  }
+  if (!ev.start) return "";
+  const n = now().getTime(), s = ev.start.getTime(), e = ev.end.getTime();
+  const p = Math.min(1, Math.max(0, (n - s) / (e - s)));
+  let mid;
+  if (n < s) { const hr = Math.round((s - n) / 3600000); mid = hr >= 1 ? `<em>${hr} 小時後開始</em>` : `<em>即將開始</em>`; }
+  else if (n > e) mid = `<em>已結束</em>`;
+  else { const left = e - n; mid = left > 86400000 ? `<em>已進行 ${Math.round(p * 100)}% · 剩 ${Math.ceil(left / 86400000)} 天</em>` : `<em>剩 ${Math.ceil(left / 3600000)} 小時</em>`; }
+  const sameDay = ev.start.toDateString() === ev.end.toDateString();
+  const a = sameDay ? hm(ev.start) : md(ev.start), b = sameDay ? hm(ev.end) : md(ev.end);
+  return `<div class="bar"><i data-w="${(p * 100).toFixed(1)}"></i></div><div class="bar-l"><span>${a}</span>${mid}<span>${b}</span></div>`;
+}
+function miniMap(ev, loc, d) {
+  if (ev.lat == null) return "";
+  const W = 300, H = 132, cx = W / 2 - 40, cy = H / 2 + 6;
+  const dx = (ev.lng - loc.lng) * 101000, dy = (ev.lat - loc.lat) * 111000;
+  const R = Math.max(260, d * 1.25), s = (H / 2 - 16) / R;
+  const ex = cx + dx * s, ey = cy - dy * s, ring = 500 * s;
+  return `<svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="事件與${loc.name}的相對位置示意">
+    <g stroke="var(--road)" stroke-linecap="round">
+      <path d="M-10 34 H310" stroke-width="7"/><path d="M-10 96 H310" stroke-width="9"/>
+      <path d="M70 -10 V142" stroke-width="7"/><path d="M178 -10 V142" stroke-width="9"/><path d="M250 -10 L300 140" stroke-width="5"/>
+    </g>
+    <circle cx="${cx}" cy="${cy}" r="${ring}" fill="none" stroke="var(--c-rel)" stroke-opacity=".5" stroke-dasharray="4 4"/>
+    <line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="var(--ink2)" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <circle class="pulse" cx="${ex}" cy="${ey}" r="9" fill="${ev.color}" opacity=".6"/>
+    <circle cx="${ex}" cy="${ey}" r="11" fill="${ev.color}" stroke="#fff" stroke-width="2"/>
+    <text x="${ex}" y="${ey + 4}" font-size="11" text-anchor="middle">${ev.icon}</text>
+    <circle cx="${cx}" cy="${cy}" r="11" fill="var(--c-rel)" stroke="#fff" stroke-width="2"/>
+    <text x="${cx}" y="${cy + 4}" font-size="11" text-anchor="middle">${loc.icon}</text>
+    <rect x="${(cx + ex) / 2 - 26}" y="${(cy + ey) / 2 - 20}" width="52" height="16" rx="8" fill="var(--card)" stroke="var(--line)"/>
+    <text x="${(cx + ex) / 2}" y="${(cy + ey) / 2 - 8.5}" font-size="9.5" font-weight="800" fill="var(--ink)" text-anchor="middle">${d} m</text>
+    <text x="${W - 8}" y="${H - 8}" font-size="8.5" fill="var(--road-ink)" text-anchor="end">虛線圈＝500 公尺 · 示意圖</text>
+  </svg>`;
+}
+function actButtons(list) {
+  const wrap = h("div", "acts");
+  list.forEach(a => {
+    const b = h("button", "act", `${a.i} ${a.t}`); b.type = "button";
+    b.onclick = () => doAction(a);
+    wrap.append(b);
+  });
+  return wrap;
+}
+function doAction(a) {
+  if (a.ask) return ask(a.ask);
+  if (a.toast) return toast(a.toast);
+  if (a.call) return toast("📞 正在撥打 1999 臺北市民當家熱線（模擬）");
+  if (a.human) return ask("幫我轉專人");
+  if (a.fn) return a.fn();
+}
+function cardSpeech(ev, rel) {
+  return `${ev.title}。發生什麼事：${strip(ev.what)}。影響多久：${strip(ev.dur)}。跟您的關係：${strip(rel)}。資料來源：${ev.source}，${relTime(ev.upd)}。`;
+}
+function renderCard(ev, only, from) {
+  const { loc, d } = nearest(ev, from);
+  const rel = ev.rel(loc, d);
+  const card = h("div", "card");
+  const head = h("div", "card-head", `<span class="tag" style="background:${ev.color}">${ev.icon} ${ev.tag}</span><b>${ev.title}</b>`);
+  const spk = h("button", "spk", "🔊"); spk.type = "button"; spk.title = "唸給我聽"; spk.onclick = () => speak(cardSpeech(ev, rel));
+  head.append(spk); card.append(head);
+  const parts = [
+    ["what", "📢 發生什麼事", `<p>${ev.what}</p>`],
+    ["dur", "⏱ 影響多久", `<p>${ev.dur}</p>${durBlock(ev)}`],
+    ["rel", "📍 跟我有什麼關係", `<p>${rel}</p>${miniMap(ev, loc, d)}`],
+    ["next", "✅ 下一步", only === "next" ? `<p>${ev.route}</p>` : `<p>不用自己查，點一下就好：</p>`]
+  ];
+  let k = 0;
+  for (const [cls, title, body] of parts) {
+    if (only && only !== cls) continue;
+    const sec = h("section", "sec " + cls, `<div class="sec-h">${title}</div>${body}`);
+    sec.style.animationDelay = (k++ * 0.12) + "s";
+    if (cls === "next") sec.append(actButtons(only === "next" ? ev.next.filter(a => !a.ask) : ev.next));
+    card.append(sec);
+  }
+  card.append(...srcFooter(ev));
+  setTimeout(() => card.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%"), 250);
+  card._speech = only ? strip(card.innerText) : cardSpeech(ev, rel);
+  return card;
+}
+
+/* ================= 對話流程 ================= */
+async function respond(text) {
+  const token = alive;
+  const lastMe = [...document.querySelectorAll(".row.me .meta")].pop();
+  const r = route(text);
+  await sleep(250, token);
+  if (lastMe) lastMe.textContent += " · 已讀";
+  const t = typing();
+  await sleep(650 + Math.random() * 500, token).catch(e => { t.remove(); throw e; });
+  t.remove();
+
+  switch (r.type) {
+    case "greet":
+      botSay("嗨 👋 我是臺北小管家。我會從臺北市開放資料裡，<b>只挑跟您有關的事</b>，用白話告訴您。想問什麼都可以直接打字，或點下面的按鈕。");
+      break;
+    case "event": {
+      const ev = EV[r.id]; state.last = ev;
+      const { loc, d } = nearest(ev);
+      const intro = {
+        c1: `有的，我查到 <b>1 則</b>跟您的「${loc.name}」有關的施工 👇`,
+        w1: `您的「家」明天不會停水 ✅ 但您關注的「${loc.name}」<b>明天會停水</b>，整理如下 👇`,
+        g1: `我幫您看了一下「${loc.name}」附近的垃圾車 👇`,
+        y1: `離「${loc.name}」最近的 YouBike 站狀況 👇`,
+        t1: `有，今天下午「${loc.name}」附近有一段交通管制 👇`,
+        ty1: `好消息 ☀️ 目前沒有停班停課，詳細如下 👇`
+      }[ev.id];
+      botSay(intro, false);
+      addRow("bot", renderCard(ev));
+      break;
+    }
+    case "follow": {
+      const ev = state.last;
+      if (r.part === "src") {
+        botSay(`這則資訊來自 <b>${ev.source}</b>，${relTime(ev.upd)}。我只負責「翻譯」成白話，不會自己編內容；原始欄位都可以展開查看 👇`, false);
+        const c = h("div", "card"); c.append(...srcFooter(ev)); c.querySelector(".raw").hidden = false;
+        c.querySelector(".src button").textContent = "收合原始資料 ⌃";
+        addRow("bot", c);
+      } else {
+        botSay({ route: "好的，只回答您想知道的這段 👇", dur: "影響時間是這樣的 👇", rel: "跟您的關係是這樣的 👇" }[r.part], false);
+        addRow("bot", renderCard(ev, r.part === "route" ? "next" : r.part));
+      }
+      break;
+    }
+    case "geo": await geoFlow(token); break;
+    case "address": addressFlow(text); break;
+    case "human":
+      botSay("🙋 已為您轉接 <b>1999 市民當家熱線</b> 專人（模擬）<br>⏳ 預估等待約 <b>2 分鐘</b>。<br>剛剛的對話紀錄會一併轉給專人，<b>您不用再從頭講一次</b>。");
+      break;
+    case "case": {
+      botSay("這題牽涉到<b>您個人的申辦案件</b>，我目前沒辦法查，也<b>不想給您不確定的答案</b> 🙏", false);
+      const c = h("div", "card warn", `<div class="card-head"><b>⚠️ 這題我沒把握，但有下一步</b></div>`);
+      const sec = h("section", "sec next", `<div class="sec-h">✅ 您可以這樣做</div><p>個人案件需要身分驗證，請改用以下方式，資料最準確：</p>`);
+      sec.append(actButtons([
+        { i: "📂", t: "台北通「案件查詢」", toast: "已開啟：台北通 › 我的案件（模擬）" },
+        { i: "📞", t: "撥打 1999", call: 1 },
+        { i: "🙋", t: "轉真人客服", human: 1 }
+      ]));
+      c.append(sec); addRow("bot", c);
+      break;
+    }
+    default: {
+      botSay("這個問題我還沒有把握回答，<b>不想給您錯的資訊</b> 🙏<br>您可以換個問法，或試試這些：", false);
+      const wrap = h("div", "card", `<div class="card-head"><b>💡 我目前會回答</b></div>`);
+      const sec = h("section", "sec next", `<div class="sec-h">✅ 下一步</div>`);
+      sec.append(actButtons([
+        { i: "🚧", t: "附近施工", ask: "我家附近有施工嗎？" },
+        { i: "💧", t: "停水", ask: "明天會停水嗎？" },
+        { i: "🚛", t: "垃圾車", ask: "垃圾車今天幾點到？" },
+        { i: "🙋", t: "直接問真人", human: 1 }
+      ]));
+      wrap.append(sec); addRow("bot", wrap);
+    }
+  }
+}
+
+async function geoFlow(token) {
+  const m = botSay("📡 正在取得您目前的位置…", false);
+  await sleep(1400, token);
+  m.remove();
+  const c = h("div", "card warn", `<div class="card-head"><b>⚠️ 抓不到您目前的位置</b></div>
+    <p class="plain">可能是 GPS 沒開、在室內或訊號比較弱。<b>沒關係，換個方式一樣能查：</b></p>`);
+  const sec = h("section", "sec next", `<div class="sec-h">✅ 下一步</div>`);
+  sec.append(actButtons([
+    { i: "📝", t: "改輸入地址", fn: () => { state.awaitAddress = true; input.placeholder = "輸入地址或路名，例如：松仁路 100 號"; input.focus(); botSay("好的，請直接輸入地址或路名就好，不用很完整 😊"); } },
+    { i: "🗺", t: "選擇行政區", fn: districtPicker },
+    { i: "🏠", t: "用「家」的位置查", fn: () => digest(state.locations[0].district, state.locations[0]) }
+  ]));
+  c.append(sec); addRow("bot", c);
+}
+function districtPicker() {
+  const c = h("div", "card", `<div class="card-head"><b>🗺 請選擇行政區</b></div>`);
+  const g = h("div", "grid-d");
+  Object.keys(DISTRICTS).forEach(name => {
+    const b = h("button", "act", name); b.type = "button";
+    b.onclick = () => { userSay(name); digest(name); };
+    g.append(b);
+  });
+  c.append(g); addRow("bot", c);
+}
+const ROADS = { "松仁": "信義區", "松壽": "信義區", "信義": "信義區", "南京": "中山區", "西園": "萬華區", "和平西": "萬華區", "忠孝": "大安區", "羅斯福": "中正區" };
+function addressFlow(text) {
+  state.awaitAddress = false; input.placeholder = "問問臺北小管家…";
+  let dname = Object.keys(DISTRICTS).find(k => text.includes(k) || text.includes(k.slice(0, 2)));
+  if (!dname) { const r = Object.keys(ROADS).find(k => text.includes(k)); dname = r && ROADS[r]; }
+  if (!dname) {
+    botSay(`我找不到「${esc(text)}」的位置 🙏 用選的比較快：`);
+    return districtPicker();
+  }
+  digest(dname, null, text);
+}
+function digest(dname, loc, label) {
+  const c0 = DISTRICTS[dname];
+  const center = loc || { name: label ? "輸入的地址" : dname, icon: "📍", lat: c0[0], lng: c0[1] };
+  const items = EVENTS.filter(e => e.lat != null && (e.district === dname || dist(center, e) < 1500));
+  const general = EV.ty1;
+  const c = h("div", "card", `<div class="card-head"><span class="tag" style="background:var(--c-rel)">📍 ${dname}</span><b>${items.length ? `今天有 ${items.length} 則可能跟您有關` : "附近目前沒有特別事件 ✅"}</b></div>`);
+  const ul = h("ul", "digest");
+  [...items, general].forEach(e => {
+    const dd = e.lat != null ? `${dist(center, e)} 公尺 · ` : "";
+    const li = h("li", "", `<span class="ic" style="background:color-mix(in srgb,${e.color} 22%,transparent)">${e.icon}</span><div><b>${e.title}</b><small>${dd}${relTime(e.upd)}</small></div><span>›</span>`);
+    li.onclick = () => { state.last = e; addRow("bot", renderCard(e, null, loc || center)); };
+    ul.append(li);
+  });
+  c.append(ul);
+  botSay("我依您指定的位置整理好了，點任一則看完整說明 👇", false);
+  addRow("bot", c);
+}
+
+/* ================= 輸入 ================= */
+let busy = Promise.resolve();
+function ask(text) {
+  text = text.trim(); if (!text) return;
+  userSay(text);
+  busy = busy.then(() => respond(text)).catch(() => {});
+  return busy;
+}
+$("#composer").onsubmit = e => { e.preventDefault(); const v = input.value; input.value = ""; ask(v); };
+
+const CHIPS = [
+  ["🚧 我家附近有施工嗎？", "我家附近有施工嗎？"],
+  ["💧 明天會停水嗎？", "明天會停水嗎？"],
+  ["🚛 垃圾車今天幾點到？", "垃圾車今天幾點到？"],
+  ["🚲 YouBike 還有車嗎？", "附近 YouBike 還有車嗎？"],
+  ["🏃 下午有交通管制嗎？", "今天下午有交通管制嗎？"],
+  ["🌀 會放颱風假嗎？", "明天會放颱風假嗎？"],
+  ["📍 我現在這裡有什麼？", "我現在這裡有什麼？"],
+  ["🔊 唸給我聽", null]
+];
+CHIPS.forEach(([label, q]) => {
+  const b = h("button", "chip", label); b.type = "button";
+  b.onclick = () => q ? ask(q) : speakLast();
+  $("#chips").append(b);
+});
+
+/* ================= 語音（瀏覽器內建，非雲端） ================= */
+function speak(text) {
+  if (!("speechSynthesis" in window)) return toast("此瀏覽器不支援朗讀");
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "zh-TW"; u.rate = 0.95;
+  const v = speechSynthesis.getVoices().find(v => /zh[-_]TW/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^zh/i.test(v.lang));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+  toast("🔊 朗讀中…（再點一次 🔊 可重播）");
+}
+function speakLast() {
+  const cards = [...chat.querySelectorAll(".card")].filter(c => c._speech);
+  if (!cards.length) return speak("您好，我是臺北小管家。您可以問我附近有沒有施工、會不會停水，或垃圾車幾點到。");
+  speak(cards.pop()._speech);
+}
+$("#micBtn").onclick = () => toast("🎙 語音輸入（原型示意：之後可用裝置端語音辨識）");
+
+/* ================= 介面控制 ================= */
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+const SCALES = [1, 1.18, 1.36];
+function setScale(i) {
+  state.scale = i;
+  $("#phone").style.setProperty("--scale", SCALES[i]);
+  $("#fontBtn").classList.toggle("on", i > 0);
+  $("#fontBtn").textContent = ["Aa", "A+", "A++"][i];
+  scrollDown();
+}
+$("#fontBtn").onclick = () => { setScale((state.scale + 1) % 3); toast(["標準字級", "大字模式", "特大字模式 · 適合長輩閱讀"][state.scale]); };
+
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("cm-theme", t); } catch (e) {}
+}
+let theme = "dark";
+try { theme = localStorage.getItem("cm-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {}
+setTheme(theme);
+$("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+function tick() { $("#clock").textContent = hm(now()); }
+tick(); setInterval(tick, 10000);
+
+/* ---------- 設定：常用地點 + 家人協助 ---------- */
+function openSheet() {
+  const s = $("#sheet");
+  s.innerHTML = `<div class="grab"></div><h3>我的常用地點</h3>
+    <div id="locs"></div>
+    <div class="form"><input id="locName" placeholder="名稱（如：學校）" maxlength="8">
+      <select id="locDist">${Object.keys(DISTRICTS).map(d => `<option>${d}</option>`).join("")}</select>
+      <button class="btn" id="locAdd" type="button">新增</button></div>
+    <h4>想收到哪些主動提醒？</h4>
+    <div class="topics">${["🚧 施工", "💧 停水", "🚛 垃圾車", "🚲 YouBike", "🏃 交通管制", "🌀 停班停課", "⚡ 停電"].map((t, i) =>
+      `<label><input type="checkbox" ${i < 6 ? "checked" : ""}>${t}</label>`).join("")}</div>
+    <h4>👨‍👩‍👧 家人協助設定</h4>
+    <p class="consent" style="margin-top:0">讓家人幫您設定關注的地點與主題，<b>家人只能設定，看不到您的對話內容</b>，隨時可以取消。</p>
+    <label class="consent"><input type="checkbox" id="consent" ${state.family ? "checked" : ""}> 我（本人）同意家人「小明」協助設定，並了解僅處理完成提醒所需的必要資訊。</label>
+    <button class="btn" id="famBtn" type="button" ${state.family ? "" : "disabled"} style="width:100%;margin-top:.3em">${state.family ? "✅ 已開啟家人協助" : "開啟家人協助"}</button>`;
+  const renderLocs = () => {
+    $("#locs").innerHTML = state.locations.map(l => `<div class="loc"><span class="pin">${l.icon}</span><div><b>${esc(l.name)}</b>${l.byFamily ? ' <small style="display:inline">· 家人協助設定</small>' : ""}<small>${esc(l.addr || l.district)}</small></div></div>`).join("");
+  };
+  renderLocs();
+  $("#locAdd").onclick = () => {
+    const n = $("#locName").value.trim(); if (!n) return toast("請先輸入地點名稱");
+    const d = $("#locDist").value, c = DISTRICTS[d];
+    state.locations.push({ name: n, icon: "📍", district: d, addr: d, lat: c[0], lng: c[1] });
+    $("#locName").value = ""; renderLocs(); toast(`已新增「${n}」，之後只要${d}有事就會告訴您`);
+  };
+  $("#consent").onchange = e => { $("#famBtn").disabled = !e.target.checked; };
+  $("#famBtn").onclick = () => { state.family = true; $("#famBtn").textContent = "✅ 已開啟家人協助"; toast("已開啟：家人可協助設定（經本人同意）"); };
+  s.classList.add("show"); $("#sheetBg").classList.add("show");
+}
+function closeSheet() { $("#sheet").classList.remove("show"); $("#sheetBg").classList.remove("show"); }
+$("#setBtn").onclick = openSheet; $("#plusBtn").onclick = openSheet; $("#sheetBg").onclick = closeSheet;
+
+/* ---------- 主動推播 ---------- */
+function pushNotice() {
+  const ev = EV.c1, { loc, d } = nearest(ev);
+  const p = $("#push");
+  p.innerHTML = `<div class="push-app"><span class="ico">北</span>臺北小管家<span>現在</span></div>
+    <b>🚧 您${loc.name}附近 ${d} 公尺有夜間施工</b><div>每晚 22:00–06:00 封閉外側車道，到 10/31。點我看懂它 →</div>`;
+  p.classList.add("show");
+  p.onclick = () => { p.classList.remove("show"); state.last = ev; addRow("bot", renderCard(ev)); };
+  setTimeout(() => p.classList.remove("show"), 5200);
+
+  const c = h("div", "card pushmsg", `<div class="kick">🔔 主動提醒 · 跟您的「${loc.name}」有關</div>
+    <div class="card-head"><span class="tag" style="background:${ev.color}">${ev.icon} ${ev.tag}</span><b>${ev.title}</b></div>
+    <p class="plain">距離您家 <b>${d} 公尺</b>，<b>只在夜間施工，白天通勤不受影響</b>。想知道細節可以直接問我，例如「會影響多久？」</p>`);
+  c.append(...srcFooter(ev));
+  addRow("bot", c);
+  state.last = ev;
+}
+
+/* ================= 開場 & 自動 Demo ================= */
+async function start() {
+  alive++; speechSynthesis?.cancel?.();
+  const token = alive;
+  chat.innerHTML = ""; lastBotRow = null; state.last = null; state.awaitAddress = false;
+  busy = Promise.resolve();
+  chat.append(h("div", "divider", `今天 ${hm(now())} · 2026/10/25（日）`));
+  botSay("嗨，我是<b>臺北小管家</b> 👋<br>我會從臺北市開放資料裡，<b>只挑跟您有關的事情</b>，用白話主動告訴您。<br>也可以直接問我 👇");
+  try { await sleep(1600, token); } catch (e) { return; }
+  pushNotice();
+}
+
+const STEPS = $("#steps").children;
+function mark(n) { [...STEPS].forEach(li => li.classList.toggle("active", +li.dataset.step === n)); }
+async function typeAsk(text, token) {
+  input.focus();
+  for (const ch of text) { input.value += ch; await sleep(60, token); }
+  await sleep(250, token);
+  input.value = ""; input.blur(); ask(text);
+  await busy; await sleep(0, token);
+}
+
+/* ---------- 逐步展示：點右側步驟，或用簡報筆翻頁 ---------- */
+const SPOKEN = "您家附近松仁路有夜間施工，每天晚上十點到早上六點，到十月三十一日。白天不影響，晚上開車回家建議改走松智路。";
+const STEP_RUN = {
+  1: async () => { start(); },
+  2: async t => { await typeAsk("我家附近有施工嗎？", t); },
+  3: async t => { state.last = EV.c1; await typeAsk("那晚上回家要怎麼繞路？", t); },
+  4: async t => { setScale(2); toast("特大字模式 · 適合長輩閱讀"); await sleep(900, t); speak(SPOKEN); },
+  5: async t => { await typeAsk("我的育兒津貼申請到哪了？", t); await sleep(2500, t); await typeAsk("我現在這裡有什麼？", t); }
+};
+let cur = 0, demoing = false;
+async function runStep(n) {
+  if (!STEP_RUN[n]) return;
+  if (n !== 1) alive++;            // 中斷上一步還在打字 / 回覆的動作
+  const t = alive;
+  cur = n; mark(n);
+  closeSheet(); input.value = "";
+  if (n !== 4) { speechSynthesis?.cancel?.(); setScale(0); }
+  try { await STEP_RUN[n](t); } catch (e) { /* 被下一步中斷 */ }
+}
+function stopDemo() {
+  if (!demoing) return;
+  demoing = false; alive++; $("#demoBtn").textContent = "▶ 自動 Demo";
+}
+const go = n => { stopDemo(); runStep(n); };
+[...STEPS].forEach(li => {
+  li.tabIndex = 0; li.setAttribute("role", "button");
+  li.onclick = () => go(+li.dataset.step);
+  li.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(+li.dataset.step); } };
+});
+
+async function demo() {
+  if (demoing) return stopDemo();
+  demoing = true; $("#demoBtn").textContent = "■ 停止 Demo";
+  const waits = { 1: 4200, 2: 4800, 3: 3800, 4: 6100, 5: 3500 };
+  try {
+    for (let n = 1; n <= 5 && demoing; n++) {
+      await runStep(n);
+      if (!demoing) break;
+      await sleep(waits[n], alive);
+    }
+    if (demoing) toast("Demo 完成 🎉 謝謝聆聽");
+  } catch (e) { /* 被中斷 */ }
+  demoing = false; $("#demoBtn").textContent = "▶ 自動 Demo";
+}
+$("#demoBtn").onclick = demo;
+$("#resetBtn").onclick = () => { stopDemo(); cur = 0; mark(0); setScale(0); start(); };
+
+const NEXT = ["pagedown", "arrowright", "arrowdown", " ", "enter"];
+const PREV = ["pageup", "arrowleft", "arrowup", "backspace"];
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  const el = e.target instanceof Element ? e.target : document.body;
+  const typing = el.matches("input,select,textarea");
+  // 簡報筆送出的是 PageDown / PageUp，就算游標在輸入框也照樣翻頁
+  if (typing && k !== "pagedown" && k !== "pageup") return;
+  if (el.matches("button,.steps li") && (k === " " || k === "enter")) return;
+  if (NEXT.includes(k)) { e.preventDefault(); if (cur < 5) go(cur + 1); }
+  else if (PREV.includes(k)) { e.preventDefault(); if (cur > 1) go(cur - 1); }
+  else if (/^[1-5]$/.test(k)) go(+k);
+  else if (k === "f5") { e.preventDefault(); document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (k === "d") demo();
+  else if (k === "r") $("#resetBtn").click();
+  else if (k === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+});
+
+start();
+</script>
+</body>
+</html>

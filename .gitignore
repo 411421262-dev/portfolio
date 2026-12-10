@@ -1,0 +1,10 @@
+.claude/
+.env*
+*.log
+*.pem
+*.key
+node_modules/
+__pycache__/
+tools/scene/out/
+.DS_Store
+Thumbs.db

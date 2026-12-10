@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0"><meta name="description" content="留白 LIU，為日常留一點空白。探索安靜的閱讀室、咖啡吧與手作空間，預約一段屬於自己的時間。">
+  <title>留白 LIU — 把時間，留給自己</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#explore" aria-label="留白 LIU 首頁"><span class="brand-mark">l<span>ı</span>u</span><span class="brand-caption">留白 · LIU</span></a>
+    <div class="side-intro">A LITTLE SPACE FOR YOU.</div>
+    <nav class="side-nav" aria-label="主要導覽"></nav>
+    <div class="sidebar-bottom"><div class="side-illustration" aria-hidden="true"><span></span><i></i></div><p>日子很滿，<br>你可以留白。</p><button class="text-link" id="about-button">關於留白</button><span class="edition">SLOW LIVING, WELL CURATED.</span></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <a href="#explore" class="mobile-brand">l<span>ı</span>u<span class="mobile-cn">留白</span></a>
+      <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="找一個，喜歡的地方" aria-label="搜尋空間"></label>
+      <div class="top-actions"><label class="city"><span data-icon="pin"></span><select id="city" aria-label="選擇城市"><option value="all">所有城市</option><option value="台北">台北</option><option value="台中">台中</option></select><span data-icon="chevron"></span></label><span class="top-divider"></span><button class="profile-button" id="profile-button" aria-label="查看我的預約">Y<span class="avatar-leaf"></span></button></div>
+    </header>
+    <label class="mobile-discovery-search"><span data-icon="search"></span><input id="mobile-search" type="search" placeholder="找一個，喜歡的地方" aria-label="搜尋空間（手機版）"></label>
+    <main id="main" tabindex="-1"></main>
+    <footer class="footer"><span>LIU 留白</span><span>Less, but a little more you.</span><span>概念體驗 · 所有空間與預約皆為示範</span></footer>
+  </div>
+  <nav class="mobile-nav" aria-label="手機導覽"></nav>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><button class="close-dialog icon-button" aria-label="關閉視窗" data-close><span data-icon="close"></span></button><div id="dialog-content"></div></dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

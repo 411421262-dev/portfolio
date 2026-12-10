@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star Swatter</title>
+  <meta name="description" content="Star Swatter — an easy, friendly 2D space shooter you can play right in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#">★ Star Swatter</a>
+    <nav>
+      <a href="#play">Play</a>
+      <a href="#how">How to play</a>
+      <a href="#enemies">Enemies</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Swat the space bugs.<br>Save the stars.</h1>
+      <p>A small, easy 2D shooter for anyone. No downloads, no sign-up. Press play and start blasting.</p>
+      <a class="btn" href="#play">Play now</a>
+    </section>
+
+    <section id="play" class="play">
+      <div class="hud">
+        <span>Score <b id="score">0</b></span>
+        <span>Lives <b id="lives">♥♥♥</b></span>
+        <span>Best <b id="best">0</b></span>
+      </div>
+      <div class="game-wrap">
+        <canvas id="game" width="480" height="640" aria-label="Star Swatter game"></canvas>
+        <div id="overlay" class="overlay">
+          <h2 id="overlay-title">Star Swatter</h2>
+          <p id="overlay-text">Move with the arrow keys or WASD. Hold Space to shoot.<br>On a phone: drag your finger to move. You fire automatically.</p>
+          <button id="start-btn" class="btn">Start game</button>
+        </div>
+      </div>
+      <p class="hint">P to pause · Enter to start</p>
+    </section>
+
+    <section id="how" class="section">
+      <h2>How to play</h2>
+      <div class="cards">
+        <div class="card"><div class="icon">⬅➡</div><h3>Move</h3><p>Arrow keys or WASD. On touch screens, drag anywhere on the game.</p></div>
+        <div class="card"><div class="icon">✦</div><h3>Shoot</h3><p>Hold Space (or hold the mouse button) to fire lasers upward.</p></div>
+        <div class="card"><div class="icon">♥</div><h3>Survive</h3><p>You have 3 lives. After a hit you blink and can't be hurt for 2 seconds.</p></div>
+        <div class="card"><div class="icon">⏸</div><h3>Pause</h3><p>Press P any time. The game also pauses if you switch tabs.</p></div>
+      </div>
+    </section>
+
+    <section id="enemies" class="section">
+      <h2>Who's who</h2>
+      <div class="cards">
+        <div class="card"><div class="dot" style="background:#7ee787"></div><h3>Blip</h3><p>Small and wobbly. One hit pops it. 10 points.</p></div>
+        <div class="card"><div class="dot big" style="background:#ff7b72"></div><h3>Chonk</h3><p>Shows up after a while. Takes two hits. 20 points.</p></div>
+        <div class="card"><div class="dot" style="background:#ffd33d"></div><h3>Triple star</h3><p>Sometimes dropped by a bug. Grab it for 8 seconds of triple shot.</p></div>
+        <div class="card"><div class="dot" style="background:#ff8fd1"></div><h3>Heart</h3><p>A rare drop that gives you back one life (up to 3).</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Made with HTML5 canvas · Star Swatter
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
